@@ -4,7 +4,8 @@
 script/source = "extends CharacterBody3D
 
 
-const SPEED = 5.0
+const FORWARD_SPEED = 10
+const SIDE_SPEED = 10
 const JUMP_VELOCITY = 4.5
 
 
@@ -17,17 +18,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	# Code that controls and set the player side to side movement
 	var direction = Vector3.ZERO
 	if Input.is_action_pressed(\"ui_right\"):
 		direction.x += 1
 	elif Input.is_action_pressed(\"ui_left\"):
 		direction.x -= 1
 
-	velocity = direction * SPEED
+	velocity = direction * SIDE_SPEED
 
-	#velocity.z = -1 * SPEED
+	# Code that moves the player forward
+	velocity.z = -1 * FORWARD_SPEED
+	
 	move_and_slide()
 	print(position)
 "
