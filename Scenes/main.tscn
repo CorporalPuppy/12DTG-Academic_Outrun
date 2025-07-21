@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://b35a4hduwhm0t"]
+[gd_scene load_steps=6 format=3 uid="uid://b35a4hduwhm0t"]
 
+[ext_resource type="Script" uid="uid://btmogmf7bawlv" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b2tb5kvw1hsgx" path="res://Scenes/player.tscn" id="1_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://bp8vgq2nms22t" path="res://Scenes/Enviroment/chair.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://bp8vgq2nms22t" path="res://Scenes/Enviroment/student.tscn" id="2_8gbba"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bo1nx"]
 size = Vector3(1, 0.1, 200)
@@ -10,6 +11,8 @@ size = Vector3(1, 0.1, 200)
 size = Vector3(1, 0.1, 200)
 
 [node name="Node3D" type="Node3D"]
+script = ExtResource("1_8gbba")
+student_scene = ExtResource("2_8gbba")
 
 [node name="Player" parent="." instance=ExtResource("1_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -21,18 +24,6 @@ transform = Transform3D(1, 0, 0, 0, 0.766045, 0.642788, 0, -0.642788, 0.766045, 
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 5, 0)
 
 [node name="Obstacles" type="Node" parent="."]
-
-[node name="Chair" parent="Obstacles" instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -3.11956)
-
-[node name="Chair2" parent="Obstacles" instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -25)
-
-[node name="Chair3" parent="Obstacles" instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.8, -40)
-
-[node name="Chair4" parent="Obstacles" instance=ExtResource("2_8gbba")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.8, -13)
 
 [node name="Enviroment" type="Node" parent="."]
 
@@ -46,24 +37,24 @@ shape = SubResource("BoxShape3D_bo1nx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
-[node name="Center Lane2" type="StaticBody3D" parent="Enviroment"]
+[node name="Left Lane" type="StaticBody3D" parent="Enviroment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Center Lane2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Left Lane"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bo1nx")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Center Lane2"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Left Lane"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
-[node name="Center Lane3" type="StaticBody3D" parent="Enviroment"]
+[node name="Right Lane" type="StaticBody3D" parent="Enviroment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Center Lane3"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Right Lane"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bo1nx")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Center Lane3"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Right Lane"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_bo1nx")

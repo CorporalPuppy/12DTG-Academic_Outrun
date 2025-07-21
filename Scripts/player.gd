@@ -20,7 +20,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	print(get_node("Camera3D").global_position)
 	# Code that controls and set the player side to side movement
 	if Input.is_action_just_pressed("ui_right") and position.x != 4:
 		if position.x == middle_lane_center_position:
