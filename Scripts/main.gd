@@ -3,16 +3,14 @@ extends Node3D
 @export var student_scene: PackedScene
 @export var box_scene: PackedScene
 var time_elapsed = 0.0
-var interlude = 0.25
+var spawn_interval = 0.25
 
 
 func _ready() -> void:
-	
 	start_spawning()
 	
 
 func _process(delta: float) -> void:
-	
 	time_elapsed += delta
 	
 	# Move ground alongside player
@@ -24,7 +22,7 @@ func _process(delta: float) -> void:
 
 func start_spawning():
 	instance_random_obstacle()
-	await get_tree().create_timer(interlude).timeout
+	await get_tree().create_timer(spawn_interval).timeout
 	start_spawning()
 
 
@@ -39,14 +37,15 @@ func instance_random_obstacle():
 	
 
 func reset_run():
-	$Player.global_position = Vector3(0, 0.8 ,0) 
+	$teacher.global_position = Vector3(0, 0.8, 1.407)
+	$Player.global_position = Vector3(0, 0.8 ,0)  # Reset player position back to start
 	
-	for obstacle in $Obstacles.get_children():
+	for obstacle in $Obstacles.get_children():  # delete all obstacles in the map
 		obstacle.queue_free()
 		
-	for lane in $Enviroment.get_children():
+	for lane in $Enviroment.get_children():  # reset the lane's z position to 0
 		lane.position.z = 0
 
-
+	
 func _on_player_hit() -> void:
 	reset_run()

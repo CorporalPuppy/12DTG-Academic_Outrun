@@ -1,8 +1,7 @@
 extends CharacterBody3D
 
 
-const FORWARD_SPEED = 10
-const SIDE_SPEED = 10
+const FORWARD_SPEED = 12.5
 const JUMP_VELOCITY = 4.5
 
 var left_lane_x_position = -1.5
