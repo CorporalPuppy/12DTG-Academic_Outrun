@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b2tb5kvw1hsgx"]
+[gd_scene load_steps=5 format=3 uid="uid://b2tb5kvw1hsgx"]
 
 [ext_resource type="Script" uid="uid://df5jlrrdry02o" path="res://Scripts/player.gd" id="1_v0iea"]
 
@@ -10,6 +10,8 @@ height = 1.5
 radius = 0.25
 height = 1.5
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0iea"]
+
 [node name="player" type="CharacterBody3D"]
 script = ExtResource("1_v0iea")
 
@@ -20,3 +22,10 @@ mesh = SubResource("CapsuleMesh_f60y1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_f60y1")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CapsuleShape3D_v0iea")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

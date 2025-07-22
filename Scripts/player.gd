@@ -37,3 +37,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+
+func _on_area_3d_area_entered(area: Area3D) -> void:
+	if area.name == "hitbox":
+		self.queue_free()
