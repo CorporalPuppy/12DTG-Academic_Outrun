@@ -9,6 +9,9 @@ var left_lane_center_position = -1.5
 var right_lane_center_position = 1.5
 var middle_lane_center_position = 0
 
+signal hit
+
+
 func _physics_process(delta: float) -> void:
 	
 	
@@ -40,4 +43,4 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.name == "hitbox":
-		self.queue_free()
+		hit.emit()

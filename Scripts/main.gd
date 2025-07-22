@@ -7,16 +7,18 @@ var interlude = 0.25
 
 
 func _ready() -> void:
-	instance_random_obstacle()
 	start_spawning()
+	
 
 func _process(delta: float) -> void:
+	
 	time_elapsed += delta
+	
+	# Move ground alongside player
 	for lane in $Enviroment.get_children():
 		lane.position.z = $Player.position.z
-	
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+
 func start_spawning():
 	instance_random_obstacle()
 	await get_tree().create_timer(interlude).timeout
@@ -31,3 +33,17 @@ func instance_random_obstacle():
 	new_obstacle.position.z = ($Player.position.z - 20)
 	
 	$Obstacles.add_child(new_obstacle)
+	
+
+func reset_run():
+	$Player.global_position = Vector3(0, 0.8 ,0) 
+	
+	for obstacle in $Obstacles.get_children():
+		obstacle.queue_free()
+		
+	for lane in $Enviroment.get_children():
+		lane.position.z = 0
+
+
+func _on_player_hit() -> void:
+	reset_run()
