@@ -5,9 +5,9 @@ const FORWARD_SPEED = 10
 const SIDE_SPEED = 10
 const JUMP_VELOCITY = 4.5
 
-var left_lane_center_position = -1.5
-var right_lane_center_position = 1.5
-var middle_lane_center_position = 0
+var left_lane_x_position = -1.5
+var right_lane_x_position = 1.5
+var middle_lane_x_position = 0
 
 signal hit
 
@@ -24,16 +24,16 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	# Code that controls and set the player side to side movement
-	if Input.is_action_just_pressed("ui_right") and position.x != 4:
-		if position.x == middle_lane_center_position:
-			position.x = right_lane_center_position
+	if Input.is_action_just_pressed("ui_right") and position.x != right_lane_x_position:
+		if position.x == middle_lane_x_position:
+			position.x = right_lane_x_position
 		else:
-			position.x = middle_lane_center_position
-	elif Input.is_action_just_pressed("ui_left") and position.x != -4:
-		if position.x == middle_lane_center_position:
-			position.x = left_lane_center_position
+			position.x = middle_lane_x_position
+	elif Input.is_action_just_pressed("ui_left") and position.x != left_lane_x_position:
+		if position.x == middle_lane_x_position:
+			position.x = left_lane_x_position
 		else:
-			position.x = middle_lane_center_position
+			position.x = middle_lane_x_position
 
 	# Code that moves the player forward
 	velocity.z = -1 * FORWARD_SPEED

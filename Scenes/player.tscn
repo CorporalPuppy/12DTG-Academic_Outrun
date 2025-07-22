@@ -11,6 +11,8 @@ radius = 0.25
 height = 1.5
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v0iea"]
+radius = 0.375
+height = 1.5
 
 [node name="player" type="CharacterBody3D"]
 script = ExtResource("1_v0iea")

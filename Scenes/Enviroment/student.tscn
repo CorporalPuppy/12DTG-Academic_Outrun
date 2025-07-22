@@ -9,6 +9,7 @@ radius = 0.25
 height = 1.5
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6snjo"]
+radius = 0.375
 height = 1.5
 
 [node name="StaticBody3D" type="StaticBody3D"]
