@@ -1,14 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://c0xev6i0uvl3q"]
+[gd_scene load_steps=3 format=3 uid="uid://c0xev6i0uvl3q"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_41uvj"]
 top_radius = 0.25
 bottom_radius = 0.25
 height = 0.1
 
-[node name="coin" type="StaticBody3D"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_41uvj"]
+height = 0.1
+radius = 0.25
+
+[node name="coin" type="Node3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
 mesh = SubResource("CylinderMesh_41uvj")
+skeleton = NodePath("")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="coin_hitbox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="coin_hitbox"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_41uvj")
