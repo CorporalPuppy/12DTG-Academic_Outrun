@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dxbneanuy45cj"]
+[gd_scene load_steps=5 format=3 uid="uid://dxbneanuy45cj"]
 
 [ext_resource type="Script" uid="uid://bambe3ekbeomt" path="res://Scripts/teacher.gd" id="1_qcajg"]
 
@@ -6,6 +6,10 @@
 height = 1.7
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jox16"]
+height = 1.7
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qcajg"]
+radius = 0.625
 height = 1.7
 
 [node name="teacher" type="CharacterBody3D"]
@@ -18,3 +22,10 @@ shape = SubResource("CapsuleShape3D_jox16")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
 mesh = SubResource("CapsuleMesh_jox16")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CapsuleShape3D_qcajg")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]

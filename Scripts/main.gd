@@ -11,6 +11,7 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
+	$Control/Label.text = str($Player.global_position.z)
 	time_elapsed += delta
 	
 	# Move ground alongside player
