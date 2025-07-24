@@ -1,14 +1,17 @@
 extends Node3D
 
+# Obstacles Scenes
 @export var student_scene: PackedScene
 @export var box_scene: PackedScene
 
-@export var coin: PackedScene
+# Collectibles Scenes
+@export var coin_scenes: PackedScene
 
-var time_elapsed = 0.0
-var spawn_interval = 0.25
-
+# Run Leaderboard Stats
 var coins_collected = 0
+var distance_travelled = 0
+
+var spawn_interval = 0.25
 
 
 func _ready() -> void:
@@ -16,30 +19,31 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	$Control/Label.text = str(round($Player.global_position.z * -1))
-	$Control/Label2.text = str(coins_collected)
-	time_elapsed += delta
-	
-	# Move ground alongside player
+	# Move enviroment alongside player
 	for lane in $Enviroment.get_children():
 		lane.position.z = $Player.position.z
 	
+	# Fix camera to center lane
 	$Player/Camera3D.global_position.x = 0
 	
-
+	# Update Current Run stats leaderboard
+	distance_travelled = $Player.global_position.z * -1
+	$Control/Label.text = str(round(distance_travelled))
+	$Control/Label2.text = str(coins_collected)
+	
 
 func start_spawning():
-	instance_random_obstacle()
+	instance_random_objects()
 	await get_tree().create_timer(spawn_interval).timeout
 	start_spawning()
 
 
-func instance_random_obstacle():
+func instance_random_objects():
 	var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
 	var rng = RandomNumberGenerator.new()
 	var random_number = rng.randi_range(1, 2)
 	if random_number == 1:
-		var coin = coin.instantiate()
+		var coin = coin_scenes.instantiate()
 		
 		var coin_lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
 		var lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
