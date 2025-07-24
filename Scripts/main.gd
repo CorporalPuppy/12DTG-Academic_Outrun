@@ -32,12 +32,21 @@ func start_spawning():
 
 func instance_random_obstacle():
 	var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
+	var coin = coin.instantiate()
+	var coin_lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
 	var lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
+	while lane_assignment == coin_lane_assignment:
+	
+		lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
+	
+	#obstacles possiotinig
 	new_obstacle.position.x = lane_assignment.position.x
 	new_obstacle.position.y = 0.8
 	new_obstacle.position.z = ($Player.position.z - 20)
 	
+	coin.position = Vector3(coin_lane_assignment.position.x, 0.8, ($Player.position.z - 20))
 	$Obstacles.add_child(new_obstacle)
+	$Obstacles.add_child(coin)
 	
 	
 func reset_run():
