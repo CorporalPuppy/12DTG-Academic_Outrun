@@ -39,9 +39,11 @@ func start_spawning():
 
 
 func instance_random_objects():
+	# Instance obstacles
 	var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
 	var rng = RandomNumberGenerator.new()
 	var random_number = rng.randi_range(1, 2)
+	
 	if random_number == 1:
 		var coin = coin_scenes.instantiate()
 		
