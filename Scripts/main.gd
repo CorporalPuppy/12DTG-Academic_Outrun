@@ -2,6 +2,9 @@ extends Node3D
 
 @export var student_scene: PackedScene
 @export var box_scene: PackedScene
+
+@export var coin: PackedScene
+
 var time_elapsed = 0.0
 var spawn_interval = 0.25
 
@@ -11,7 +14,7 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	$Control/Label.text = str($Player.global_position.z)
+	$Control/Label.text = str(round($Player.global_position.z * -1))
 	time_elapsed += delta
 	
 	# Move ground alongside player
@@ -36,7 +39,7 @@ func instance_random_obstacle():
 	
 	$Obstacles.add_child(new_obstacle)
 	
-
+	
 func reset_run():
 	$teacher.global_position = Vector3(0, 0.8, 1.407)
 	$Player.global_position = Vector3(0, 0.8 ,0)  # Reset player position back to start
