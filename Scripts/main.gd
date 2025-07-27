@@ -12,16 +12,17 @@ var coins_collected = 0
 var distance_travelled = 0
 
 var spawn_interval = 0.25
-
+var lane_speed
 
 func _ready() -> void:
 	start_spawning()
+	pass
 	
-
 func _process(delta: float) -> void:
+	Engine.time_scale = 1+(distance_travelled/100)
 	# Move enviroment alongside player
 	for lane in $Enviroment.get_children():
-		lane.position.z = $Player.position.z
+		lane.position.z = $Player.global_position.z
 	
 	# Fix camera to center lane
 	$Player/Camera3D.global_position.x = 0
@@ -71,22 +72,9 @@ func instance_random_objects():
 		
 		$Obstacles.add_child(new_obstacle)
 	
-	
-func reset_run():
-	$teacher.global_position = Vector3(0, 0.8, 1.407)
-	$Player.global_position = Vector3(0, 0.8 ,0)  # Reset player position back to start
-	
-	for obstacle in $Obstacles.get_children():  # delete all obstacles in the map
-		obstacle.queue_free()
-		
-	for lane in $Enviroment.get_children():  # reset the lane's z position to 0
-		lane.position.z = 0
-	
-	coins_collected = 0
 
-	
 func _on_player_hit() -> void:
-	reset_run()
+	get_tree().reload_current_scene()
 
 
 func _on_player_coin_collected() -> void:

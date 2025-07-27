@@ -17,7 +17,7 @@ size = Vector3(1, 0.1, 200)
 script = ExtResource("1_8gbba")
 student_scene = ExtResource("2_8gbba")
 box_scene = ExtResource("3_jjvhh")
-coin = ExtResource("4_21xkr")
+coin_scenes = ExtResource("4_21xkr")
 
 [node name="Player" parent="." instance=ExtResource("1_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

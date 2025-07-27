@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 
-const FORWARD_SPEED = 12.5
+var speed = 12.5
 const JUMP_VELOCITY = 4.5
 
 var left_lane_x_position = -1.5
@@ -11,9 +11,19 @@ var middle_lane_x_position = 0
 signal hit
 signal coin_collected
 
+var time_elapsed = 0.0
+var prev_speed = 0
+var time_changes = [2,5,10]
+
 func _physics_process(delta: float) -> void:
+	time_elapsed += delta
 	
-	
+	for i in range(len(time_changes)):
+		if time_elapsed > time_changes[i]:
+			#speed += speed / 2
+			time_changes.remove_at(i)
+			break
+		
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -35,7 +45,7 @@ func _physics_process(delta: float) -> void:
 			position.x = middle_lane_x_position
 
 	# Code that moves the player forward
-	velocity.z = -1 * FORWARD_SPEED
+	velocity.z = -1 * speed
 	
 	move_and_slide()
 	
