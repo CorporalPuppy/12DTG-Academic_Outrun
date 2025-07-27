@@ -86,5 +86,12 @@ offset_top = 46.0
 offset_right = 41.0
 offset_bottom = 69.0
 
+[node name="Label3" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 1098.0
+offset_top = 12.0
+offset_right = 1138.0
+offset_bottom = 35.0
+
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]

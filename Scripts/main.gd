@@ -19,7 +19,8 @@ func _ready() -> void:
 	pass
 	
 func _process(delta: float) -> void:
-	Engine.time_scale = 1+(distance_travelled/100)
+	Engine.time_scale = 1+(distance_travelled/300)
+	
 	# Move enviroment alongside player
 	for lane in $Enviroment.get_children():
 		lane.position.z = $Player.global_position.z
@@ -31,6 +32,7 @@ func _process(delta: float) -> void:
 	distance_travelled = $Player.global_position.z * -1
 	$Control/Label.text = str(round(distance_travelled))
 	$Control/Label2.text = str(coins_collected)
+	$Control/Label3.text = str(Global.highest_score)
 	
 
 func start_spawning():
@@ -74,6 +76,8 @@ func instance_random_objects():
 	
 
 func _on_player_hit() -> void:
+	if distance_travelled > Global.highest_score:
+		Global.highest_score = distance_travelled
 	get_tree().reload_current_scene()
 
 
