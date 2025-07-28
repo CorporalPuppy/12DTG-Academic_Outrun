@@ -12,7 +12,6 @@ var coins_collected = 0
 var distance_travelled = 0
 
 var spawn_interval = 0.25
-var lane_speed
 
 func _ready() -> void:
 	start_spawning()

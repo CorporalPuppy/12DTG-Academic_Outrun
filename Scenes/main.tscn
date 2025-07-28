@@ -13,7 +13,7 @@ size = Vector3(1, 0.1, 200)
 [sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
 size = Vector3(1, 0.1, 200)
 
-[node name="Node3D" type="Node3D"]
+[node name="Main" type="Node3D"]
 script = ExtResource("1_8gbba")
 student_scene = ExtResource("2_8gbba")
 box_scene = ExtResource("3_jjvhh")

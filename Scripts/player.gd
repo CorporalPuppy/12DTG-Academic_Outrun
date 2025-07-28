@@ -11,19 +11,8 @@ var middle_lane_x_position = 0
 signal hit
 signal coin_collected
 
-var time_elapsed = 0.0
-var prev_speed = 0
-var time_changes = [2,5,10]
 
 func _physics_process(delta: float) -> void:
-	time_elapsed += delta
-	
-	for i in range(len(time_changes)):
-		if time_elapsed > time_changes[i]:
-			#speed += speed / 2
-			time_changes.remove_at(i)
-			break
-		
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
