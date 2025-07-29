@@ -17,7 +17,9 @@ func _ready() -> void:
 	start_spawning()
 	pass
 	
+	
 func _process(delta: float) -> void:
+	
 	Engine.time_scale = 1+(distance_travelled/300)
 	
 	# Move enviroment alongside player

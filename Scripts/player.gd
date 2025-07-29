@@ -13,14 +13,32 @@ signal coin_collected
 
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	#admin privilages
+	if Input.is_action_pressed("pressed_v"):
+		$Area3D.process_mode = Node.PROCESS_MODE_DISABLED
+		$CollisionShape3D.disabled = true
+	else:
+		$Area3D.process_mode = Node.PROCESS_MODE_INHERIT
+		$CollisionShape3D.disabled = false
+		
+		
+	## Add the gravity.
+	#if not is_on_floor():
+		#velocity += get_gravity() * delta
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
+	#var direction = Vector3.ZERO
+	#if Input.is_action_pressed("ui_right"):
+		#direction.x += 1
+	#elif Input.is_action_pressed("ui_left"):
+		#direction.x -= 1
+#
+	#velocity.x = direction.x * speed
+	
+	
 	# Code that controls and set the player side to side movement
 	if Input.is_action_just_pressed("ui_right") and position.x != right_lane_x_position:
 		if position.x == middle_lane_x_position:
@@ -33,9 +51,9 @@ func _physics_process(delta: float) -> void:
 		else:
 			position.x = middle_lane_x_position
 
-	# Code that moves the player forward
+	#Code that moves the player forward
 	velocity.z = -1 * speed
-	
+	print(velocity.z)
 	move_and_slide()
 	
 
