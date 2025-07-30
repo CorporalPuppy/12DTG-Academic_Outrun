@@ -24,7 +24,7 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	# Keeps the teacher's position the same distance to the player
-	$teacher.global_position.z = $Player.global_position.z + teacher_displacement
+	$HOD.global_position.z = $Player.global_position.z + teacher_displacement
 	
 	# Handles increase in difficulty
 	Engine.time_scale = 1 + (distance_travelled/300)
@@ -38,9 +38,9 @@ func _process(delta: float) -> void:
 	
 	# Update Current Run stats leaderboard
 	distance_travelled = $Player.global_position.z * -1
-	$Control/Label.text = str(round(distance_travelled))
-	$Control/Label2.text = str(coins_collected)
-	$Control/Label3.text = str(Global.highest_score)
+	$UI/Label.text = str(round(distance_travelled))
+	$UI/Label2.text = str(coins_collected)
+	$UI/Label3.text = str(Global.highest_score)
 	
 
 func start_spawning():

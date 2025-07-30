@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bp8vgq2nms22t" path="res://Scenes/Enviroment/student.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://c6itoqfdabcg" path="res://Scenes/Enviroment/box.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c0xev6i0uvl3q" path="res://Scenes/Collectibles/coin.tscn" id="4_21xkr"]
-[ext_resource type="PackedScene" uid="uid://dxbneanuy45cj" path="res://Scenes/Enemies/teacher.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://b31cprm2mwyc" path="res://Scenes/Enemies/hod.tscn" id="6_21xkr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bo1nx"]
 size = Vector3(1, 0.1, 200)
@@ -65,33 +65,33 @@ shape = SubResource("BoxShape3D_bo1nx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
-[node name="teacher" parent="." instance=ExtResource("5_kry3j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1.40708)
-
-[node name="Control" type="Control" parent="."]
+[node name="UI" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="Control"]
+[node name="Label" type="Label" parent="UI"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Label2" type="Label" parent="Control"]
+[node name="Label2" type="Label" parent="UI"]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 46.0
 offset_right = 41.0
 offset_bottom = 69.0
 
-[node name="Label3" type="Label" parent="Control"]
+[node name="Label3" type="Label" parent="UI"]
 layout_mode = 0
 offset_left = 1098.0
 offset_top = 12.0
 offset_right = 1138.0
 offset_bottom = 35.0
+
+[node name="HOD" parent="." instance=ExtResource("6_21xkr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.871005, 2.55373)
 
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]

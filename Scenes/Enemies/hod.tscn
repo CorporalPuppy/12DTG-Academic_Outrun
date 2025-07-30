@@ -1,4 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://b31cprm2mwyc"]
+[gd_scene load_steps=5 format=3 uid="uid://b31cprm2mwyc"]
+
+[ext_resource type="Script" uid="uid://cjqk8kb14yfeg" path="res://Scripts/hod.gd" id="1_4i8rs"]
+[ext_resource type="PackedScene" uid="uid://djb3crpt6oa5k" path="res://Scenes/Projectiles/marker.tscn" id="2_qn746"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tlhl3"]
 height = 1.7
@@ -7,6 +10,8 @@ height = 1.7
 height = 1.7
 
 [node name="HOD" type="CharacterBody3D"]
+script = ExtResource("1_4i8rs")
+marker_scene = ExtResource("2_qn746")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_tlhl3")
@@ -15,3 +20,10 @@ shape = SubResource("CapsuleShape3D_tlhl3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot"]
 mesh = SubResource("CapsuleMesh_tlhl3")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Projectiles" type="Node" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

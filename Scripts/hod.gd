@@ -1,0 +1,15 @@
+extends CharacterBody3D
+
+@export var marker_scene : PackedScene
+
+func _on_timer_timeout() -> void:
+	shoot()
+
+func shoot():
+	var new_projectile = marker_scene.instantiate()
+	var position = global_position
+	position.x = get_parent().get_node("Player").global_position.x 
+	
+	new_projectile.global_position = global_position
+	
+	$Projectiles.add_child(new_projectile)
