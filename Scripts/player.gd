@@ -53,7 +53,6 @@ func _physics_process(delta: float) -> void:
 
 	#Code that moves the player forward
 	velocity.z = -1 * speed
-	print(velocity.z)
 	move_and_slide()
 	
 

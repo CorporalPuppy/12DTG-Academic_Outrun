@@ -8,6 +8,7 @@ const JUMP_VELOCITY = 4.5
 func _physics_process(delta: float) -> void:
 	# Keeps the teacher's position the same distance to the player
 	global_position.z = get_parent().get_node("Player").global_position.z + 1.4
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

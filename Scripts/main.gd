@@ -11,7 +11,8 @@ extends Node3D
 var coins_collected = 0
 var distance_travelled = 0
 
-var spawn_interval = 0.25
+var spawn_interval = Global.spawn_interval
+var spawn_distance = Global.spawn_distance
 
 func _ready() -> void:
 	start_spawning()
@@ -20,7 +21,7 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	
-	Engine.time_scale = 1+(distance_travelled/300)
+	Engine.time_scale = 1 + (distance_travelled/300)
 	
 	# Move enviroment alongside player
 	for lane in $Enviroment.get_children():
@@ -60,9 +61,9 @@ func instance_random_objects():
 		#obstacles possiotinig
 		new_obstacle.position.x = lane_assignment.position.x
 		new_obstacle.position.y = 0.8
-		new_obstacle.position.z = ($Player.position.z - 20)
+		new_obstacle.position.z = ($Player.position.z - spawn_distance)
 		
-		coin.position = Vector3(coin_lane_assignment.position.x, 0.8, ($Player.position.z - 20))
+		coin.position = Vector3(coin_lane_assignment.position.x, 0.8, ($Player.position.z - spawn_distance))
 		$Obstacles.add_child(new_obstacle)
 		$Obstacles.add_child(coin)
 	else:
@@ -71,7 +72,7 @@ func instance_random_objects():
 		#obstacles possiotinig
 		new_obstacle.position.x = lane_assignment.position.x
 		new_obstacle.position.y = 0.8
-		new_obstacle.position.z = ($Player.position.z - 20)
+		new_obstacle.position.z = ($Player.position.z - spawn_distance)
 		
 		$Obstacles.add_child(new_obstacle)
 	
