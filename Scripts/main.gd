@@ -21,6 +21,7 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	
+	# Handles increase in difficulty
 	Engine.time_scale = 1 + (distance_travelled/300)
 	
 	# Move enviroment alongside player

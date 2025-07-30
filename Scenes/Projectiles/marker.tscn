@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://djb3crpt6oa5k"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2rqqk"]
+radius = 0.019
+height = 0.14
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2rqqk"]
+radius = 0.019
+height = 0.14
+
+[node name="Marker" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_2rqqk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_2rqqk")
