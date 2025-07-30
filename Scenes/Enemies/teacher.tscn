@@ -18,9 +18,9 @@ script = ExtResource("1_qcajg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_jox16")
 
-[node name="Node3D" type="Node3D" parent="."]
+[node name="Pivot" type="Node3D" parent="."]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot"]
 mesh = SubResource("CapsuleMesh_jox16")
 
 [node name="Area3D" type="Area3D" parent="."]
