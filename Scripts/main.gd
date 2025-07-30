@@ -14,12 +14,17 @@ var distance_travelled = 0
 var spawn_interval = Global.spawn_interval
 var spawn_distance = Global.spawn_distance
 
+var teacher_displacement = 1.4
+
+
 func _ready() -> void:
 	start_spawning()
 	pass
 	
 	
 func _process(delta: float) -> void:
+	# Keeps the teacher's position the same distance to the player
+	$teacher.global_position.z = $Player.global_position.z + teacher_displacement
 	
 	# Handles increase in difficulty
 	Engine.time_scale = 1 + (distance_travelled/300)
