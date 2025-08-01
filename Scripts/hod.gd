@@ -2,8 +2,19 @@ extends CharacterBody3D
 
 @export var marker_scene : PackedScene
 
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	
+	move_and_slide()
+	
+
+
 func _on_timer_timeout() -> void:
 	shoot()
+
 
 func shoot():
 	var new_projectile = marker_scene.instantiate()

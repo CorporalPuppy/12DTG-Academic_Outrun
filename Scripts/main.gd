@@ -5,7 +5,11 @@ extends Node3D
 @export var box_scene: PackedScene
 
 # Collectibles Scenes
-@export var coin_scenes: PackedScene
+@export var coin_scene: PackedScene
+
+# Enemies
+@export var hod_scene: PackedScene
+@export var teacher_scene: PackedScene
 
 # Run Leaderboard Stats
 var coins_collected = 0
@@ -16,15 +20,18 @@ var spawn_distance = Global.spawn_distance
 
 var teacher_displacement = 1.4
 
+var current_enemy
+
 
 func _ready() -> void:
+	instance_enemy(hod_scene)
+	#current_enemy = get_node("HOD")
 	start_spawning()
-	pass
 	
 	
 func _process(delta: float) -> void:
 	# Keeps the teacher's position the same distance to the player
-	$HOD.global_position.z = $Player.global_position.z + teacher_displacement
+	current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
 	
 	# Handles increase in difficulty
 	Engine.time_scale = 1 + (distance_travelled/300)
@@ -41,7 +48,7 @@ func _process(delta: float) -> void:
 	$UI/Label.text = str(round(distance_travelled))
 	$UI/Label2.text = str(coins_collected)
 	$UI/Label3.text = str(Global.highest_score)
-	
+
 
 func start_spawning():
 	instance_random_objects()
@@ -56,7 +63,7 @@ func instance_random_objects():
 	var random_number = rng.randi_range(1, 2)
 	
 	if random_number == 1:
-		var coin = coin_scenes.instantiate()
+		var coin = coin_scene.instantiate()
 		
 		var coin_lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
 		var lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
@@ -81,7 +88,7 @@ func instance_random_objects():
 		new_obstacle.position.z = ($Player.position.z - spawn_distance)
 		
 		$Obstacles.add_child(new_obstacle)
-	
+
 
 func _on_player_hit() -> void:
 	if distance_travelled > Global.highest_score:
@@ -91,3 +98,11 @@ func _on_player_hit() -> void:
 
 func _on_player_coin_collected() -> void:
 	coins_collected += 1
+
+
+func instance_enemy(cur_enemy):
+	var enemy = cur_enemy.instantiate()
+	
+	var player_pos = get_node("Player").global_position
+	add_child(enemy)
+	current_enemy = enemy
