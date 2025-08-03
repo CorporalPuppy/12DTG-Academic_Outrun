@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 
-var speed = 12.5
+var speed = 9
 const JUMP_VELOCITY = 4.5
 
 var left_lane_x_position = -1.5
@@ -13,14 +13,19 @@ signal coin_collected
 
 
 func _physics_process(delta: float) -> void:
+	
 	#admin privilages
 	if Input.is_action_pressed("pressed_v"):
-		$Area3D.process_mode = Node.PROCESS_MODE_DISABLED
-		$CollisionShape3D.disabled = true
+		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
+			for node in obstacle.get_children():
+				if node is CollisionShape3D:
+					node.disabled = true
 	else:
-		$Area3D.process_mode = Node.PROCESS_MODE_INHERIT
-		$CollisionShape3D.disabled = false
-		
+		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
+			for node in obstacle.get_children():
+				if node is CollisionShape3D:
+					node.disabled = false
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

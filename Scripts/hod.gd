@@ -24,3 +24,9 @@ func shoot():
 	new_projectile.global_position = global_position
 	
 	$Projectiles.add_child(new_projectile)
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body.is_in_group("Obstacles"):
+		body.queue_free()
+		print('deleted')

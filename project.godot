@@ -24,6 +24,10 @@ Global="*res://Scripts/global.gd"
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 
+[global_group]
+
+Obstacles="root node of scenes that count as obstacles to the player"
+
 [input]
 
 ui_left={

@@ -29,12 +29,13 @@ func _ready() -> void:
 	start_spawning()
 	
 	
+	
 func _process(delta: float) -> void:
 	# Keeps the teacher's position the same distance to the player
 	current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
 	
 	# Handles increase in difficulty
-	Engine.time_scale = 1 + (distance_travelled/300)
+	Engine.time_scale = 1 + (distance_travelled/600)
 	
 	# Move enviroment alongside player
 	for lane in $Enviroment.get_children():

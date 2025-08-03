@@ -9,7 +9,7 @@ size = Vector3(0.9, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_kmg8v"]
 size = Vector3(0.9, 1, 1.1)
 
-[node name="box" type="StaticBody3D"]
+[node name="box" type="StaticBody3D" groups=["Obstacles"]]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_dt1cv")
