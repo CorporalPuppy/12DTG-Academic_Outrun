@@ -24,13 +24,11 @@ var current_enemy
 
 
 func _ready() -> void:
-	
 	#current_enemy = get_node("HOD")
 	start_spawning()
 	instance_enemy(hod_scene)
-	
-	
-	
+
+
 func _process(delta: float) -> void:
 	# Keeps the teacher's position the same distance to the player
 	current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
