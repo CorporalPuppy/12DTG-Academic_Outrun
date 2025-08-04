@@ -23,7 +23,7 @@ hod_scene = ExtResource("6_21xkr")
 teacher_scene = ExtResource("6_6bp64")
 
 [node name="Player" parent="." instance=ExtResource("1_bo1nx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 0.913198, 0.407518, 0, -0.407518, 0.913198, 0, 3, 4)

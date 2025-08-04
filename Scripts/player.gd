@@ -13,7 +13,6 @@ signal coin_collected
 
 
 func _physics_process(delta: float) -> void:
-	
 	#admin privilages
 	if Input.is_action_pressed("pressed_v"):
 		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
@@ -25,12 +24,7 @@ func _physics_process(delta: float) -> void:
 			for node in obstacle.get_children():
 				if node is CollisionShape3D:
 					node.disabled = false
-	
-	print("velocity.y: ", velocity.y, 
-		" | is_on_floor(): ", is_on_floor(), 
-		" | gravity delta: ", -9.8 * delta)
 
-	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y += -9.8 * delta

@@ -24,9 +24,10 @@ var current_enemy
 
 
 func _ready() -> void:
-	instance_enemy(hod_scene)
+	
 	#current_enemy = get_node("HOD")
 	start_spawning()
+	instance_enemy(hod_scene)
 	
 	
 	
@@ -76,7 +77,7 @@ func instance_random_objects():
 		new_obstacle.position.x = lane_assignment.position.x
 		new_obstacle.position.y = 0.8
 		new_obstacle.position.z = ($Player.position.z - spawn_distance)
-		
+
 		coin.position = Vector3(coin_lane_assignment.position.x, 0.8, ($Player.position.z - spawn_distance))
 		$Obstacles.add_child(new_obstacle)
 		$Obstacles.add_child(coin)
@@ -103,7 +104,9 @@ func _on_player_coin_collected() -> void:
 
 func instance_enemy(cur_enemy):
 	var enemy = cur_enemy.instantiate()
+	var player_node = get_node("Player").global_position
 	
-	var player_pos = get_node("Player").global_position
+	enemy.global_position = Vector3(player_node.x, 5, (player_node.z + teacher_displacement))
+
 	add_child(enemy)
 	current_enemy = enemy
