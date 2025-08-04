@@ -23,7 +23,7 @@ hod_scene = ExtResource("6_21xkr")
 teacher_scene = ExtResource("6_6bp64")
 
 [node name="Player" parent="." instance=ExtResource("1_bo1nx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
 transform = Transform3D(1, 0, 0, 0, 0.87462, 0.48481, 0, -0.48481, 0.87462, 0, 7, 8)
@@ -72,24 +72,33 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="UI"]
+[node name="DistanceTravelled" type="Label" parent="UI"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Label2" type="Label" parent="UI"]
+[node name="CoinsCollected" type="Label" parent="UI"]
 layout_mode = 0
 offset_left = 1.0
 offset_top = 46.0
 offset_right = 41.0
 offset_bottom = 69.0
 
-[node name="Label3" type="Label" parent="UI"]
+[node name="HighestScore" type="Label" parent="UI"]
 layout_mode = 0
-offset_left = 1098.0
+offset_left = 800.0
 offset_top = 12.0
-offset_right = 1138.0
+offset_right = 840.0
 offset_bottom = 35.0
+
+[node name="Instructions" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 691.0
+offset_top = 172.0
+offset_right = 1017.0
+offset_bottom = 221.0
+text = "press 1, 2, 3, 4, 5,
+for increase in difficulty!!"
 
 [node name="Timers" type="Node" parent="."]
 

@@ -15,43 +15,45 @@ extends Node3D
 var coins_collected = 0
 var distance_travelled = 0
 
-var spawn_interval = 0.75
-var spawn_distance = 30
-
-var phase_interval = 5
-
-var teacher_displacement = 1.4
+var spawn_distance = 30  # distance from the player the obstacles are spawned
+var teacher_displacement = 1.4  # distance of player from chaser
 
 var time_elapsed = 0
 
-var current_enemy
+var current_enemy  # contains the root node of the chaser 
 
 var last_player_pos = Vector3.ZERO
 
+var spawn_distance_conition = 5
+
 
 func _ready() -> void:
-	$"Timers/Phase Timer".wait_time = phase_interval
-	
-	Global.current_phase = 1  # sets the current phase to 1
+	if Global.current_phase > 1:
+		for i in range(Global.current_phase - 1):
+			increase_difficulty()
+	else:
+		Global.current_phase = 1  # sets the current phase to 1
+	print($Player.speed)
 	instance_enemy(hod_scene)  #instance the enemy
 
-var ran = false
 
 func _process(delta: float) -> void:
+	var inputs = ["pressed_1", "pressed_2", "pressed_3", "pressed_4",
+				"pressed_5"]
+	for i in range(len(inputs)):
+		if Input.is_action_just_pressed(inputs[i]):
+			Global.current_phase = i + 1
+			get_tree().reload_current_scene()
+	
 	# handle spawning
 	var current_pos = $Player.global_position
-	if abs(current_pos.z - last_player_pos.z) > 10 and ran == false:
-		ran = true
-		increase_difficulty()
-		print(last_player_pos)
+	if abs(current_pos.z - last_player_pos.z) > spawn_distance_conition:
+		instance_obstacles()
 		last_player_pos = current_pos
 	
 	# update internal clock
 	time_elapsed += delta
-	
-	# Handles increase in difficulty
-	#Engine.time_scale = 1 + (distance_travelled/600)
-	
+
 	# Keeps the teacher's position the same distance to the player
 	current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
 	# Move enviroment alongside player
@@ -62,16 +64,15 @@ func _process(delta: float) -> void:
 	
 	# Update Current Run stats leaderboard
 	distance_travelled = $Player.global_position.z * -1
-	$UI/Label.text = str(round(distance_travelled))
-	$UI/Label2.text = str(coins_collected)
-	$UI/Label3.text = str(Global.highest_score)
+	$UI/DistanceTravelled.text = str(round(distance_travelled))
+	$UI/CoinsCollected.text = str(coins_collected)
+	$UI/HighestScore.text = str(Global.highest_score)
 
 
 	
 func increase_difficulty():
 	# increasing by 50%
-	print('dificulty increased')
-	$Player.speed += ($Player.speed)
+	$Player.speed += 3
 
 
 func _on_player_hit() -> void:
