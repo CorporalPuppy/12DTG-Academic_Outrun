@@ -1,8 +1,8 @@
 extends CharacterBody3D
 
+const JUMP_VELOCITY = 4.5
 
 var speed = 9
-const JUMP_VELOCITY = 4.5
 
 var left_lane_x_position = -1.5
 var right_lane_x_position = 1.5
