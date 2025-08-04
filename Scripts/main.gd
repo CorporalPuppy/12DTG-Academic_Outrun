@@ -59,8 +59,9 @@ func _process(delta: float) -> void:
 
 func increase_difficulty():
 	# increasing by 50%
-	pass
-	
+	$Player.speed += ($Player.speed)
+
+
 func _on_player_hit() -> void:
 	if distance_travelled > Global.highest_score:
 		Global.highest_score = distance_travelled
