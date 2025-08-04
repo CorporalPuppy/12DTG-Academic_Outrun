@@ -93,15 +93,9 @@ offset_bottom = 35.0
 
 [node name="Timers" type="Node" parent="."]
 
-[node name="Obstacles Timer" type="Timer" parent="Timers"]
-wait_time = 0.75
-autostart = true
-
 [node name="Phase Timer" type="Timer" parent="Timers"]
 wait_time = 5.0
-autostart = true
 
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]
-[connection signal="timeout" from="Timers/Obstacles Timer" to="." method="_on_obstacles_timer_timeout"]
 [connection signal="timeout" from="Timers/Phase Timer" to="." method="_on_phase_timer_timeout"]

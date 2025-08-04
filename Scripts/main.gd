@@ -26,16 +26,26 @@ var time_elapsed = 0
 
 var current_enemy
 
+var last_player_pos = Vector3.ZERO
+
 
 func _ready() -> void:
-	$"Timers/Obstacles Timer".wait_time = spawn_interval
 	$"Timers/Phase Timer".wait_time = phase_interval
 	
 	Global.current_phase = 1  # sets the current phase to 1
 	instance_enemy(hod_scene)  #instance the enemy
 
+var ran = false
 
 func _process(delta: float) -> void:
+	# handle spawning
+	var current_pos = $Player.global_position
+	if abs(current_pos.z - last_player_pos.z) > 10 and ran == false:
+		ran = true
+		increase_difficulty()
+		print(last_player_pos)
+		last_player_pos = current_pos
+	
 	# update internal clock
 	time_elapsed += delta
 	
@@ -57,8 +67,10 @@ func _process(delta: float) -> void:
 	$UI/Label3.text = str(Global.highest_score)
 
 
+	
 func increase_difficulty():
 	# increasing by 50%
+	print('dificulty increased')
 	$Player.speed += ($Player.speed)
 
 
@@ -82,7 +94,7 @@ func instance_enemy(cur_enemy):
 	current_enemy = enemy
 
 
-func _on_obstacles_timer_timeout() -> void:
+func instance_obstacles():
 	# Instance obstacles
 	var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
 	var rng = RandomNumberGenerator.new()
