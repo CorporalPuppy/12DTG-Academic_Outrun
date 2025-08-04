@@ -26,9 +26,14 @@ func _physics_process(delta: float) -> void:
 				if node is CollisionShape3D:
 					node.disabled = false
 	
+	print("velocity.y: ", velocity.y, 
+		" | is_on_floor(): ", is_on_floor(), 
+		" | gravity delta: ", -9.8 * delta)
+
+	
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity.y += -9.8 * delta
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():

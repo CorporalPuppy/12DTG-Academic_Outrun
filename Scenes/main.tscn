@@ -23,10 +23,10 @@ hod_scene = ExtResource("6_21xkr")
 teacher_scene = ExtResource("6_6bp64")
 
 [node name="Player" parent="." instance=ExtResource("1_bo1nx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.58615, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
-transform = Transform3D(1, 0, 0, 0, 0.913198, 0.407518, 0, -0.407518, 0.913198, 0, 2.949, 4)
+transform = Transform3D(1, 0, 0, 0, 0.913198, 0.407518, 0, -0.407518, 0.913198, 0, 3, 4)
 fov = 60.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
@@ -37,35 +37,30 @@ transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 5, 0)
 [node name="Enviroment" type="Node" parent="."]
 
 [node name="Center Lane" type="StaticBody3D" parent="Enviroment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Center Lane"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bo1nx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Center Lane"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
 [node name="Left Lane" type="StaticBody3D" parent="Enviroment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.05, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Left Lane"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bo1nx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Left Lane"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
 [node name="Right Lane" type="StaticBody3D" parent="Enviroment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.05, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Right Lane"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bo1nx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Right Lane"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_bo1nx")
 
 [node name="UI" type="Control" parent="."]
