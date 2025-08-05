@@ -38,6 +38,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	#test colors changes
+	$"Enviroment/Center Lane/MeshInstance3D".get_active_material(0).albedo_color = Color(1, 0, 0)
+	# Handle Temporary Phase Changes
 	var inputs = ["pressed_1", "pressed_2", "pressed_3", "pressed_4",
 				"pressed_5"]
 	for i in range(len(inputs)):
@@ -69,7 +72,6 @@ func _process(delta: float) -> void:
 	$UI/HighestScore.text = str(Global.highest_score)
 
 
-	
 func increase_difficulty():
 	# increasing by 50%
 	$Player.speed += 3
