@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b35a4hduwhm0t"]
+[gd_scene load_steps=11 format=3 uid="uid://b35a4hduwhm0t"]
 
 [ext_resource type="Script" uid="uid://btmogmf7bawlv" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b2tb5kvw1hsgx" path="res://Scenes/player.tscn" id="1_bo1nx"]
@@ -8,10 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://dxbneanuy45cj" path="res://Scenes/Enemies/teacher.tscn" id="6_6bp64"]
 [ext_resource type="PackedScene" uid="uid://b31cprm2mwyc" path="res://Scenes/Enemies/hod.tscn" id="6_21xkr"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_bo1nx"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_344ge"]
 size = Vector3(1, 0.1, 200)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bo1nx"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6bp64"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ynf5e"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_6bp64")
 size = Vector3(1, 0.1, 200)
 
 [node name="Main" type="Node3D"]
@@ -34,37 +38,34 @@ transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 5, 0)
 
 [node name="Obstacles" type="Node" parent="."]
 
-[node name="box" parent="Obstacles" instance=ExtResource("3_jjvhh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -22.9181)
-
 [node name="Enviroment" type="Node" parent="."]
 
-[node name="Center Lane" type="StaticBody3D" parent="Enviroment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Center Lane"]
-shape = SubResource("BoxShape3D_bo1nx")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Center Lane"]
-mesh = SubResource("BoxMesh_bo1nx")
-
-[node name="Left Lane" type="StaticBody3D" parent="Enviroment"]
+[node name="leftLane" type="StaticBody3D" parent="Enviroment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.05, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Left Lane"]
-shape = SubResource("BoxShape3D_bo1nx")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/leftLane"]
+shape = SubResource("BoxShape3D_344ge")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Left Lane"]
-mesh = SubResource("BoxMesh_bo1nx")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/leftLane"]
+mesh = SubResource("BoxMesh_ynf5e")
 
-[node name="Right Lane" type="StaticBody3D" parent="Enviroment"]
+[node name="centerLane" type="StaticBody3D" parent="Enviroment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/centerLane"]
+shape = SubResource("BoxShape3D_344ge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/centerLane"]
+mesh = SubResource("BoxMesh_ynf5e")
+
+[node name="rightLane" type="StaticBody3D" parent="Enviroment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.05, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/Right Lane"]
-shape = SubResource("BoxShape3D_bo1nx")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/rightLane"]
+shape = SubResource("BoxShape3D_344ge")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Right Lane"]
-mesh = SubResource("BoxMesh_bo1nx")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/rightLane"]
+mesh = SubResource("BoxMesh_ynf5e")
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3

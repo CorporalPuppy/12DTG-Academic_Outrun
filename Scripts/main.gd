@@ -11,6 +11,9 @@ extends Node3D
 @export var hod_scene: PackedScene
 @export var teacher_scene: PackedScene
 
+# Enviroment Assignments
+var lanes
+
 # Run Leaderboard Stats
 var coins_collected = 0
 var distance_travelled = 0
@@ -28,18 +31,16 @@ var spawn_distance_conition = 5
 
 
 func _ready() -> void:
+	lanes = [$Enviroment/leftLane, $Enviroment/centerLane, $Enviroment/rightLane]
 	if Global.current_phase > 1:
 		for i in range(Global.current_phase - 1):
 			increase_difficulty()
 	else:
 		Global.current_phase = 1  # sets the current phase to 1
-	print($Player.speed)
 	instance_enemy(hod_scene)  #instance the enemy
-
+	set_lane_color($Enviroment/leftLane, Color.BLUE)
 
 func _process(delta: float) -> void:
-	#test colors changes
-	$"Enviroment/Center Lane/MeshInstance3D".get_active_material(0).albedo_color = Color(1, 0, 0)
 	# Handle Temporary Phase Changes
 	var inputs = ["pressed_1", "pressed_2", "pressed_3", "pressed_4",
 				"pressed_5"]
@@ -70,6 +71,18 @@ func _process(delta: float) -> void:
 	$UI/DistanceTravelled.text = str(round(distance_travelled))
 	$UI/CoinsCollected.text = str(coins_collected)
 	$UI/HighestScore.text = str(Global.highest_score)
+
+
+func set_lane_color(lane, color):
+	"""
+	This function will set the surface material color of the lane given
+	lane: the root node of the lane (staticbody)
+	color: the color we will set it at 
+	"""
+	var material = lane.get_child(1).get_active_material(0)
+	material = material.duplicate()
+	material.albedo_color = color
+	lane.get_child(1).set_surface_override_material(0, material)
 
 
 func increase_difficulty():
@@ -108,11 +121,11 @@ func instance_obstacles():
 	if random_number == 1:
 		var coin = coin_scene.instantiate()
 		
-		var coin_lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
-		var lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
+		var coin_lane_assignment = lanes.pick_random()
+		var lane_assignment = lanes.pick_random()
 		
 		while lane_assignment == coin_lane_assignment:
-			lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
+			lane_assignment = lanes.pick_random()
 		
 		#obstacles possiotinig
 		new_obstacle.position.x = lane_assignment.position.x
@@ -123,7 +136,7 @@ func instance_obstacles():
 		$Obstacles.add_child(new_obstacle)
 		$Obstacles.add_child(coin)
 	else:
-		var lane_assignment = [$"Enviroment/Left Lane", $"Enviroment/Center Lane", $"Enviroment/Right Lane"].pick_random()
+		var lane_assignment = lanes.pick_random()
 	
 		#obstacles possiotinig
 		new_obstacle.position.x = lane_assignment.position.x
