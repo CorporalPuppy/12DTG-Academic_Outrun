@@ -9,7 +9,7 @@ height = 1.7
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_tlhl3"]
 height = 1.7
 
-[node name="HOD" type="CharacterBody3D"]
+[node name="HOD" type="CharacterBody3D" groups=["Enemies"]]
 script = ExtResource("1_4i8rs")
 marker_scene = ExtResource("2_qn746")
 
@@ -21,7 +21,7 @@ shape = SubResource("CapsuleShape3D_tlhl3")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot"]
 mesh = SubResource("CapsuleMesh_tlhl3")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="abilityTimer" type="Timer" parent="."]
 
 [node name="Projectiles" type="Node" parent="."]
 
@@ -30,5 +30,5 @@ mesh = SubResource("CapsuleMesh_tlhl3")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 shape = SubResource("CapsuleShape3D_tlhl3")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="abilityTimer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

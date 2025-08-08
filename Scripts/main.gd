@@ -31,6 +31,7 @@ var spawn_distance_conition = 5
 
 
 func _ready() -> void:
+	Global.hit.connect(on_enemy_shoot)
 	lanes = [$Enviroment/leftLane, $Enviroment/centerLane, $Enviroment/rightLane]
 	if Global.current_phase > 1:
 		for i in range(Global.current_phase - 1):
@@ -38,7 +39,7 @@ func _ready() -> void:
 	else:
 		Global.current_phase = 1  # sets the current phase to 1
 	instance_enemy(hod_scene)  #instance the enemy
-	set_lane_color($Enviroment/leftLane, Color.BLUE)
+
 
 func _process(delta: float) -> void:
 	# Handle Temporary Phase Changes
@@ -60,6 +61,7 @@ func _process(delta: float) -> void:
 
 	# Keeps the teacher's position the same distance to the player
 	current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
+	current_enemy.global_position.x = $Player.global_position.x
 	# Move enviroment alongside player
 	for lane in $Enviroment.get_children():
 		lane.position.z = $Player.global_position.z
@@ -71,6 +73,37 @@ func _process(delta: float) -> void:
 	$UI/DistanceTravelled.text = str(round(distance_travelled))
 	$UI/CoinsCollected.text = str(coins_collected)
 	$UI/HighestScore.text = str(Global.highest_score)
+
+
+func flicker_lane(lane, color):
+	var flicker_length = 0.25
+	
+	for global_lane in lanes:
+		if global_lane != lane:
+			set_lane_color(global_lane, Color.WHITE)
+			
+	for i in range(3):
+		set_lane_color(lane, color)
+		await get_tree().create_timer(flicker_length).timeout
+		set_lane_color(lane, Color.WHITE)
+		await get_tree().create_timer(flicker_length).timeout
+		
+	set_lane_color(lane, color)
+	await get_tree().create_timer(2).timeout
+	print('finished')
+	Global.finished_shooting.emit()
+
+
+func on_enemy_shoot():
+	print('shooting')
+	for child in get_children():
+		if child.is_in_group("Enemies"):
+			if child.global_position.x < 0:
+				flicker_lane($Enviroment/leftLane, Color.RED)
+			elif child.global_position.x > 0:
+				flicker_lane($Enviroment/rightLane, Color.RED)
+			else:
+				flicker_lane($Enviroment/centerLane, Color.RED)
 
 
 func set_lane_color(lane, color):

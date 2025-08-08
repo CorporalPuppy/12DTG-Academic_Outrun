@@ -12,7 +12,7 @@ height = 1.7
 radius = 0.625
 height = 1.7
 
-[node name="teacher" type="CharacterBody3D"]
+[node name="teacher" type="CharacterBody3D" groups=["Enemies"]]
 script = ExtResource("1_qcajg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
