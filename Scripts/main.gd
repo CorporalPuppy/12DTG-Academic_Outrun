@@ -42,6 +42,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# Handle player death by fall
+	if $Player.global_position.y < -10:
+		get_tree().reload_current_scene()
+	
 	# Handle Temporary Phase Changes
 	var inputs = ["pressed_1", "pressed_2", "pressed_3", "pressed_4",
 				"pressed_5"]
@@ -75,6 +79,14 @@ func _process(delta: float) -> void:
 	$UI/HighestScore.text = str(Global.highest_score)
 
 
+func toggle_lane_collision(lane):
+	var lanes_mesh = lane.get_child(0)
+	if lanes_mesh.disabled:
+		lanes_mesh.disabled = false
+	else:
+		lanes_mesh.disabled = true
+
+
 func flicker_lane(lane, color):
 	var flicker_length = 0.25
 	
@@ -87,11 +99,16 @@ func flicker_lane(lane, color):
 		await get_tree().create_timer(flicker_length).timeout
 		set_lane_color(lane, Color.WHITE)
 		await get_tree().create_timer(flicker_length).timeout
-		
+	
+	# disable lane
 	set_lane_color(lane, color)
+	toggle_lane_collision(lane)
+	
 	await get_tree().create_timer(2).timeout
-	print('finished')
+	toggle_lane_collision(lane)
+	
 	Global.finished_shooting.emit()
+	
 
 
 func on_enemy_shoot():
