@@ -6,7 +6,7 @@ extends Node3D
 
 # Collectibles Scenes
 @export var coin_scene: PackedScene
-
+@export var dragon_ball_scene: PackedScene
 # Enemies
 @export var hod_scene: PackedScene
 @export var teacher_scene: PackedScene
@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 	# handle spawning
 	var current_pos = $Player.global_position
 	if abs(current_pos.z - last_player_pos.z) > spawn_distance_conition:
-		instance_obstacles()
+		instance_entities()
 		last_player_pos = current_pos
 	
 	# update internal clock
@@ -77,6 +77,13 @@ func _process(delta: float) -> void:
 	$UI/DistanceTravelled.text = str(round(distance_travelled))
 	$UI/CoinsCollected.text = str(coins_collected)
 	$UI/HighestScore.text = str(Global.highest_score)
+	delete_old_obstacles()
+
+
+func delete_old_obstacles():
+	for obstacle in $Obstacles.get_children():
+		if obstacle.global_position.z > $Player.global_position.z + 10:
+			obstacle.queue_free()
 
 
 func toggle_lane_collision(lane):
@@ -106,13 +113,13 @@ func flicker_lane(lane, color):
 	
 	await get_tree().create_timer(2).timeout
 	toggle_lane_collision(lane)
+	set_lane_color(lane, Color.WHITE)
 	
 	Global.finished_shooting.emit()
 	
 
 
 func on_enemy_shoot():
-	print('shooting')
 	for child in get_children():
 		if child.is_in_group("Enemies"):
 			if child.global_position.x < 0:
@@ -137,7 +144,7 @@ func set_lane_color(lane, color):
 
 func increase_difficulty():
 	# increasing by 50%
-	$Player.speed += 3
+	$Player.speed += 4
 
 
 func _on_player_hit() -> void:
@@ -160,41 +167,54 @@ func instance_enemy(cur_enemy):
 	current_enemy = enemy
 
 
-func instance_obstacles():
-	# Instance obstacles
-	var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
+func instance_entities():
+	"""
+	This function instaces entities into the scene
+	"""
 	var rng = RandomNumberGenerator.new()
-	var random_number = rng.randi_range(1, 2)
+	var coin_chances = rng.randi_range(1, 2)
+	var dragon_ball_chances = rng.randi_range(1, 10)
+	var obstacle_chances = rng.randi_range(1, 1)
 	
 	var standard_height_position = 0.8
 	
-	if random_number == 1:
-		var coin = coin_scene.instantiate()
+	# Spawn based on chances
+	var local_entities = []
+	if dragon_ball_chances == 1:
+		var new_dragon_ball = dragon_ball_scene.instantiate()
+		$Collectibles.add_child(new_dragon_ball)
+		local_entities.append(new_dragon_ball)
 		
-		var coin_lane_assignment = lanes.pick_random()
-		var lane_assignment = lanes.pick_random()
+	if coin_chances == 1:
+		var new_coin = coin_scene.instantiate()
+		$Collectibles.add_child(new_coin)
+		local_entities.append(new_coin)
 		
-		while lane_assignment == coin_lane_assignment:
-			lane_assignment = lanes.pick_random()
-		
-		#obstacles possiotinig
-		new_obstacle.position.x = lane_assignment.position.x
-		new_obstacle.position.y = standard_height_position
-		new_obstacle.position.z = ($Player.position.z - spawn_distance)
+	if obstacle_chances == 1:
+		var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
+		$Obstacles.add_child(new_obstacle)
+		local_entities.append(new_obstacle)
 
-		coin.position = Vector3(coin_lane_assignment.position.x, standard_height_position, ($Player.position.z - spawn_distance))
-		$Obstacles.add_child(new_obstacle)
-		$Obstacles.add_child(coin)
-	else:
-		var lane_assignment = lanes.pick_random()
+	# Set lanes to each available lane
+	print("---------")
+	print("Global Children Nodes" + str($Enviroment.get_children()))
+	print("Ready Assigned Lanes" + str(lanes))
+	var available_lanes = $Enviroment.get_children()
+	print("Available Lanes" + str(available_lanes))
+	var lane_assignments = []
+	for i in range(len(local_entities)):
+		var assigned = available_lanes.pick_random()
+		lane_assignments.append(assigned)
+		available_lanes.erase(assigned)
 	
-		#obstacles possiotinig
-		new_obstacle.position.x = lane_assignment.position.x
-		new_obstacle.position.y = standard_height_position
-		new_obstacle.position.z = ($Player.position.z - spawn_distance)
-		
-		$Obstacles.add_child(new_obstacle)
+	# Set the entities position to the lanes assigned
+	for i in range(len(local_entities)):
+		local_entities[i].global_position = Vector3(lane_assignments[i].global_position.x, standard_height_position, $Player.global_position.z - spawn_distance)
 
 
 func _on_phase_timer_timeout() -> void:
 	increase_difficulty()
+
+
+func _on_player_dragon_ball_collected() -> void:
+	$Player.speed += 5 # Replace with function body.

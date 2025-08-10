@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://b35a4hduwhm0t"]
+[gd_scene load_steps=12 format=3 uid="uid://b35a4hduwhm0t"]
 
 [ext_resource type="Script" uid="uid://btmogmf7bawlv" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b2tb5kvw1hsgx" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://bp8vgq2nms22t" path="res://Scenes/Enviroment/student.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://c6itoqfdabcg" path="res://Scenes/Enviroment/box.tscn" id="3_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://c0xev6i0uvl3q" path="res://Scenes/Collectibles/coin.tscn" id="4_21xkr"]
+[ext_resource type="PackedScene" uid="uid://cpxmev7qj8bw7" path="res://Scenes/Collectibles/dragon_ball.tscn" id="5_344ge"]
 [ext_resource type="PackedScene" uid="uid://dxbneanuy45cj" path="res://Scenes/Enemies/teacher.tscn" id="6_6bp64"]
 [ext_resource type="PackedScene" uid="uid://b31cprm2mwyc" path="res://Scenes/Enemies/hod.tscn" id="6_21xkr"]
 
@@ -23,6 +24,7 @@ script = ExtResource("1_8gbba")
 student_scene = ExtResource("2_8gbba")
 box_scene = ExtResource("3_jjvhh")
 coin_scene = ExtResource("4_21xkr")
+dragon_ball_scene = ExtResource("5_344ge")
 hod_scene = ExtResource("6_21xkr")
 teacher_scene = ExtResource("6_6bp64")
 
@@ -37,6 +39,8 @@ fov = 50.0
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 5, 0)
 
 [node name="Obstacles" type="Node" parent="."]
+
+[node name="Collectibles" type="Node" parent="."]
 
 [node name="Enviroment" type="Node" parent="."]
 
@@ -107,5 +111,6 @@ for increase in difficulty!!"
 wait_time = 5.0
 
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
+[connection signal="dragon_ball_collected" from="Player" to="." method="_on_player_dragon_ball_collected"]
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]
 [connection signal="timeout" from="Timers/Phase Timer" to="." method="_on_phase_timer_timeout"]

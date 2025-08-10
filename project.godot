@@ -34,6 +34,7 @@ version_control/autoload_on_startup=true
 
 Obstacles="root node of scenes that count as obstacles to the player"
 Enemies="root nodes of enemies scene"
+Collectibles="root nodes of scenes that are collectible "
 
 [input]
 

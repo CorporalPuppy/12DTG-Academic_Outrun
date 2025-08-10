@@ -10,7 +10,7 @@ var middle_lane_x_position = 0
 
 signal hit
 signal coin_collected
-
+signal dragon_ball_collected
 
 func _physics_process(delta: float) -> void:
 	#admin privilages
@@ -57,11 +57,16 @@ func _physics_process(delta: float) -> void:
 	#Code that moves the player forward
 	velocity.z = -1 * speed
 	move_and_slide()
-	
+
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.name == "hitbox":
 		hit.emit()
+
 	elif area.name == "coin_hitbox":
 		coin_collected.emit()
+		area.get_parent().queue_free()
+
+	elif area.get_parent().is_in_group("Collectibles"):
+		dragon_ball_collected.emit()
 		area.get_parent().queue_free()
