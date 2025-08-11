@@ -172,6 +172,7 @@ func instance_entities():
 	This function instaces entities into the scene
 	"""
 	var rng = RandomNumberGenerator.new()
+	# create chances for every instances
 	var coin_chances = rng.randi_range(1, 2)
 	var dragon_ball_chances = rng.randi_range(1, 10)
 	var obstacle_chances = rng.randi_range(1, 1)
@@ -196,11 +197,7 @@ func instance_entities():
 		local_entities.append(new_obstacle)
 
 	# Set lanes to each available lane
-	print("---------")
-	print("Global Children Nodes" + str($Enviroment.get_children()))
-	print("Ready Assigned Lanes" + str(lanes))
 	var available_lanes = $Enviroment.get_children()
-	print("Available Lanes" + str(available_lanes))
 	var lane_assignments = []
 	for i in range(len(local_entities)):
 		var assigned = available_lanes.pick_random()

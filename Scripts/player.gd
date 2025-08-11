@@ -12,6 +12,11 @@ signal hit
 signal coin_collected
 signal dragon_ball_collected
 
+var status_effects = {
+	"Speed": +0
+}
+
+
 func _physics_process(delta: float) -> void:
 	#admin privilages
 	if Input.is_action_pressed("pressed_v"):
@@ -33,15 +38,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	#var direction = Vector3.ZERO
-	#if Input.is_action_pressed("ui_right"):
-		#direction.x += 1
-	#elif Input.is_action_pressed("ui_left"):
-		#direction.x -= 1
-#
-	#velocity.x = direction.x * speed
-	
-	
+
 	# Code that controls and set the player side to side movement
 	if Input.is_action_just_pressed("ui_right") and position.x != right_lane_x_position:
 		if position.x == middle_lane_x_position:
@@ -57,6 +54,10 @@ func _physics_process(delta: float) -> void:
 	#Code that moves the player forward
 	velocity.z = -1 * speed
 	move_and_slide()
+
+
+func effect_taken():
+	pass
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
