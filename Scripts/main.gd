@@ -173,7 +173,7 @@ func instance_entities():
 	"""
 	var rng = RandomNumberGenerator.new()
 	# create chances for every instances
-	var coin_chances = rng.randi_range(1, 2)
+	var coin_chances = rng.randi_range(1, 3)
 	var dragon_ball_chances = rng.randi_range(1, 10)
 	var obstacle_chances = rng.randi_range(1, 1)
 	
@@ -181,20 +181,20 @@ func instance_entities():
 	
 	# Spawn based on chances
 	var local_entities = []
-	if dragon_ball_chances == 1:
-		var new_dragon_ball = dragon_ball_scene.instantiate()
-		$Collectibles.add_child(new_dragon_ball)
-		local_entities.append(new_dragon_ball)
-		
-	if coin_chances == 1:
+	if obstacle_chances == 1 and len(local_entities) < 3:
+		var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
+		$Obstacles.add_child(new_obstacle)
+		local_entities.append(new_obstacle)
+	
+	if coin_chances == 1 and len(local_entities) < 3:
 		var new_coin = coin_scene.instantiate()
 		$Collectibles.add_child(new_coin)
 		local_entities.append(new_coin)
 		
-	if obstacle_chances == 1:
-		var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
-		$Obstacles.add_child(new_obstacle)
-		local_entities.append(new_obstacle)
+	if dragon_ball_chances == 1 and len(local_entities) < 3:
+			var new_dragon_ball = dragon_ball_scene.instantiate()
+			$Collectibles.add_child(new_dragon_ball)
+			local_entities.append(new_dragon_ball)
 
 	# Set lanes to each available lane
 	var available_lanes = $Enviroment.get_children()
