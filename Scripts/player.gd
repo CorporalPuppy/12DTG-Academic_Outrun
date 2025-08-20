@@ -12,6 +12,7 @@ signal hit
 signal coin_collected
 signal dragon_ball_collected
 
+var can_slide = true
 
 
 func _physics_process(delta: float) -> void:
@@ -35,7 +36,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	if Input.is_action_just_pressed("pressed_down"):
+	if Input.is_action_just_pressed("pressed_down") and can_slide:
 		slide()
 
 	# Code that controls and set the player side to side movement
@@ -56,6 +57,7 @@ func _physics_process(delta: float) -> void:
 
 
 func slide():
+	can_slide = false
 	$Pivot/MeshInstance3D.scale.y = 0.5
 	$CollisionShape3D.scale.y = 0.5
 	$Area3D/CollisionShape3D.scale.y = 0.5
@@ -63,13 +65,14 @@ func slide():
 	$Pivot/MeshInstance3D.scale.y = 1
 	$CollisionShape3D.scale.y = 1
 	$Area3D/CollisionShape3D.scale.y = 1
+	can_slide = true
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
-	if area.name == "hitbox":
+	if area.get_parent().is_in_group("Obstacles"):
 		hit.emit()
 
-	elif area.name == "coin_hitbox":
+	elif area.name == "coin_hitbox" and area.get_parent().is_in_group("Collectibles"):
 		coin_collected.emit()
 		area.get_parent().queue_free()
 

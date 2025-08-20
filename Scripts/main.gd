@@ -3,7 +3,7 @@ extends Node3D
 # Obstacles Scenes
 @export var student_scene: PackedScene
 @export var box_scene: PackedScene
-
+@export var desk_scene: PackedScene
 # Collectibles Scenes
 @export var coin_scene: PackedScene
 @export var dragon_ball_scene: PackedScene
@@ -150,6 +150,7 @@ func increase_difficulty():
 
 
 func _on_player_hit() -> void:
+	# update highest score
 	if distance_travelled > Global.highest_score:
 		Global.highest_score = distance_travelled
 		
@@ -185,10 +186,17 @@ func instance_entities():
 	# Spawn based on chances
 	var local_entities = []
 	if obstacle_chances == 1 and len(local_entities) < 3:
-		var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
-		$Obstacles.add_child(new_obstacle)
-		local_entities.append(new_obstacle)
-	
+		var desk_chances =rng.randi_range(1, 2)
+		
+		if desk_chances == 1:
+			var new_desk = desk_scene.instantiate()
+			$Obstacles.add_child(new_desk)
+			local_entities.append(new_desk)
+		else:
+			var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
+			$Obstacles.add_child(new_obstacle)
+			local_entities.append(new_obstacle)
+
 	if coin_chances == 1 and len(local_entities) < 3:
 		var new_coin = coin_scene.instantiate()
 		$Collectibles.add_child(new_coin)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://d2ljhhq2lkfhf"]
+[gd_scene load_steps=6 format=3 uid="uid://d2ljhhq2lkfhf"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wmtyl"]
 size = Vector3(0.9, 0.8, 0.9)
@@ -12,17 +12,20 @@ size = Vector3(0.8, 0.8, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0812"]
 size = Vector3(0.9, 0.1, 0.9)
 
-[node name="desk" type="StaticBody3D"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_wv2gs"]
+size = Vector3(0.05, 0.8, 0.9)
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+[node name="desk" type="StaticBody3D" groups=["Obstacles"]]
+
+[node name="mainMesh" type="CSGMesh3D" parent="."]
 mesh = SubResource("BoxMesh_wmtyl")
 
-[node name="CSGMesh3D2" type="CSGMesh3D" parent="CSGMesh3D"]
+[node name="xSubtract" type="CSGMesh3D" parent="mainMesh"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 operation = 2
 mesh = SubResource("BoxMesh_q1jly")
 
-[node name="CSGMesh3D3" type="CSGMesh3D" parent="CSGMesh3D"]
+[node name="zSubtract" type="CSGMesh3D" parent="mainMesh"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 operation = 2
 mesh = SubResource("BoxMesh_h0812")
@@ -30,3 +33,17 @@ mesh = SubResource("BoxMesh_h0812")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 shape = SubResource("BoxShape3D_h0812")
+
+[node name="hitbox" type="Area3D" parent="."]
+
+[node name="topHalf" type="CollisionShape3D" parent="hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_h0812")
+
+[node name="rightLegs" type="CollisionShape3D" parent="hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.425172, 0, 0)
+shape = SubResource("BoxShape3D_wv2gs")
+
+[node name="leftLegs" type="CollisionShape3D" parent="hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.425, 0, 0)
+shape = SubResource("BoxShape3D_wv2gs")

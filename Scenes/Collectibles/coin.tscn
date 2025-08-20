@@ -9,7 +9,7 @@ height = 0.1
 height = 0.1
 radius = 0.25
 
-[node name="coin" type="Node3D"]
+[node name="coin" type="Node3D" groups=["Collectibles"]]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
