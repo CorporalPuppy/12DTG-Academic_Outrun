@@ -6,3 +6,5 @@ var current_phase = 0
 
 signal hit
 signal finished_shooting
+
+var current_player_lane

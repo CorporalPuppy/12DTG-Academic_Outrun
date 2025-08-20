@@ -32,13 +32,15 @@ var spawn_distance_conition = 5
 
 func _ready() -> void:
 	Global.hit.connect(on_enemy_shoot)
+	
 	lanes = [$Enviroment/leftLane, $Enviroment/centerLane, $Enviroment/rightLane]
 	if Global.current_phase > 1:
 		for i in range(Global.current_phase - 1):
 			increase_difficulty()
 	else:
 		Global.current_phase = 1  # sets the current phase to 1
-	instance_enemy(hod_scene)  #instance the enemy
+	
+	#instance_enemy(hod_scene)  #instance the enemy
 
 
 func _process(delta: float) -> void:
@@ -59,13 +61,14 @@ func _process(delta: float) -> void:
 	if abs(current_pos.z - last_player_pos.z) > spawn_distance_conition:
 		instance_entities()
 		last_player_pos = current_pos
-	
+		
 	# update internal clock
 	time_elapsed += delta
 
 	# Keeps the teacher's position the same distance to the player
-	current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
-	current_enemy.global_position.x = $Player.global_position.x
+	if current_enemy:
+		current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
+
 	# Move enviroment alongside player
 	for lane in $Enviroment.get_children():
 		lane.position.z = $Player.global_position.z
@@ -116,7 +119,6 @@ func flicker_lane(lane, color):
 	set_lane_color(lane, Color.WHITE)
 	
 	Global.finished_shooting.emit()
-	
 
 
 func on_enemy_shoot():
@@ -150,6 +152,7 @@ func increase_difficulty():
 func _on_player_hit() -> void:
 	if distance_travelled > Global.highest_score:
 		Global.highest_score = distance_travelled
+		
 	get_tree().reload_current_scene()
 
 

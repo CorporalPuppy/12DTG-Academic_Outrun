@@ -12,17 +12,9 @@ signal hit
 signal coin_collected
 signal dragon_ball_collected
 
-var status_effects = {
-	"Speed": 1
-}
 
 
 func _physics_process(delta: float) -> void:
-	## update effects taken
-	#for i in range(len(status_effects)):
-		#if status_effects[i] > 0:
-			#pass
-		
 	#admin privilages
 	if Input.is_action_pressed("pressed_v"):
 		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
@@ -43,6 +35,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
+	if Input.is_action_just_pressed("pressed_down"):
+		slide()
 
 	# Code that controls and set the player side to side movement
 	if Input.is_action_just_pressed("ui_right") and position.x != right_lane_x_position:
@@ -61,8 +55,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func effect_taken(effect):
-	status_effects[effect] += 1
+func slide():
+	$Pivot/MeshInstance3D.scale.y = 0.5
+	$CollisionShape3D.scale.y = 0.5
+	$Area3D/CollisionShape3D.scale.y = 0.5
+	await get_tree().create_timer(1).timeout
+	$Pivot/MeshInstance3D.scale.y = 1
+	$CollisionShape3D.scale.y = 1
+	$Area3D/CollisionShape3D.scale.y = 1
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
