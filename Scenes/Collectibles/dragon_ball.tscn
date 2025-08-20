@@ -18,7 +18,7 @@ shape = SubResource("SphereShape3D_g1vuc")
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("SphereMesh_g1vuc")
 
-[node name="collectibleArea" type="Area3D" parent="."]
+[node name="dragonBallHitbox" type="Area3D" parent="."]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="collectibleArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="dragonBallHitbox"]
 shape = SubResource("SphereShape3D_s87j5")

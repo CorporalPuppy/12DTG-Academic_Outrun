@@ -222,7 +222,3 @@ func instance_entities():
 
 func _on_phase_timer_timeout() -> void:
 	increase_difficulty()
-
-
-func _on_player_dragon_ball_collected() -> void:
-	$Player.speed += 5 # Replace with function body.

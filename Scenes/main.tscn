@@ -113,6 +113,5 @@ for increase in difficulty!!"
 wait_time = 5.0
 
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
-[connection signal="dragon_ball_collected" from="Player" to="." method="_on_player_dragon_ball_collected"]
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]
 [connection signal="timeout" from="Timers/Phase Timer" to="." method="_on_phase_timer_timeout"]
