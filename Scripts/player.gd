@@ -13,10 +13,8 @@ signal coin_collected
 
 var can_slide = true
 
-var has_dragon_ball_effect = false
 
 func _physics_process(delta: float) -> void:
-	print($timers/dragonBallEffect.wait_time)
 	#admin privilages
 	if Input.is_action_pressed("pressed_v"):
 		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
@@ -72,17 +70,8 @@ func slide():
 func dragonBallCollected():
 	# currently increases speed and reduces it after cooldown
 	speed += 8
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(1).timeout
 	speed -= 8
-	
-	## optional other option
-	#if not has_dragon_ball_effect:
-		#speed += 8
-		#$timers/dragonBallEffect.wait_time = 1
-		#$timers/dragonBallEffect.start()
-		#has_dragon_ball_effect = true
-	#else:
-		#$timers/dragonBallEffect.wait_time += 1
 
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
@@ -94,10 +83,5 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 		area.get_parent().queue_free()
 
 	elif area.name == "dragonBallHitbox" and area.get_parent().is_in_group("Collectibles"):
-		#dragonBallCollected()
+		dragonBallCollected()
 		area.get_parent().queue_free()
-
-
-func _on_dragon_ball_effect_timeout() -> void:
-	speed -= 8
-	has_dragon_ball_effect = false

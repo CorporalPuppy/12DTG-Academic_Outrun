@@ -40,10 +40,15 @@ func _ready() -> void:
 	else:
 		Global.current_phase = 1  # sets the current phase to 1
 	
-	#instance_enemy(hod_scene)  #instance the enemy
+	$UI/gameplayUI.visible = true
+	$UI/pauseMenu.visible = false
+	instance_enemy(teacher_scene)  #instance the enemy
 
 
 func _process(delta: float) -> void:
+	# handle pause menu
+	if Input.is_action_just_pressed("pressed_escape"):
+		show_pause_menu()
 	# Handle player death by fall
 	if $Player.global_position.y < -10:
 		get_tree().reload_current_scene()
@@ -77,10 +82,14 @@ func _process(delta: float) -> void:
 	
 	# Update Current Run stats leaderboard
 	distance_travelled = $Player.global_position.z * -1
-	$UI/DistanceTravelled.text = str(round(distance_travelled))
-	$UI/CoinsCollected.text = str(coins_collected)
-	$UI/HighestScore.text = str(Global.highest_score)
+	$UI/gameplayUI/DistanceTravelled.text = str(round(distance_travelled))
+	$UI/gameplayUI/CoinsCollected.text = str(coins_collected)
+	$UI/gameplayUI/HighestScore.text = str(Global.highest_score)
 	delete_old_obstacles()
+
+
+func show_pause_menu():
+	pass
 
 
 func delete_old_obstacles():
@@ -164,7 +173,7 @@ func _on_player_coin_collected() -> void:
 func instance_enemy(cur_enemy):
 	var enemy = cur_enemy.instantiate()
 	var player_node = get_node("Player").global_position
-	
+
 	enemy.global_position = Vector3(player_node.x, 5, (player_node.z + teacher_displacement))
 
 	add_child(enemy)
@@ -178,16 +187,16 @@ func instance_entities():
 	var rng = RandomNumberGenerator.new()
 	# create chances for every instances
 	var coin_chances = rng.randi_range(1, 3)
-	var dragon_ball_chances = rng.randi_range(1, 10)
+	var dragon_ball_chances = rng.randi_range(1, 20)
 	var obstacle_chances = rng.randi_range(1, 1)
-	
+
 	var standard_height_position = 0.8
 	
 	# Spawn based on chances
 	var local_entities = []
 	if obstacle_chances == 1 and len(local_entities) < 3:
 		var desk_chances =rng.randi_range(1, 2)
-		
+
 		if desk_chances == 1:
 			var new_desk = desk_scene.instantiate()
 			$Obstacles.add_child(new_desk)
@@ -201,7 +210,7 @@ func instance_entities():
 		var new_coin = coin_scene.instantiate()
 		$Collectibles.add_child(new_coin)
 		local_entities.append(new_coin)
-		
+
 	if dragon_ball_chances == 1 and len(local_entities) < 3:
 			var new_dragon_ball = dragon_ball_scene.instantiate()
 			$Collectibles.add_child(new_dragon_ball)
@@ -214,7 +223,7 @@ func instance_entities():
 		var assigned = available_lanes.pick_random()
 		lane_assignments.append(assigned)
 		available_lanes.erase(assigned)
-	
+
 	# Set the entities position to the lanes assigned
 	for i in range(len(local_entities)):
 		local_entities[i].global_position = Vector3(lane_assignments[i].global_position.x, standard_height_position, $Player.global_position.z - spawn_distance)
