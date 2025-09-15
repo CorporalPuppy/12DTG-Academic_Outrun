@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://dxbneanuy45cj"]
+[gd_scene load_steps=6 format=3 uid="uid://dxbneanuy45cj"]
 
 [ext_resource type="Script" uid="uid://bambe3ekbeomt" path="res://Scripts/teacher.gd" id="1_qcajg"]
+[ext_resource type="PackedScene" uid="uid://epxh38104dub" path="res://Blender Assets/teacher.blend" id="2_tc4lm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jox16"]
 height = 1.7
@@ -21,7 +22,10 @@ shape = SubResource("CapsuleShape3D_jox16")
 [node name="Pivot" type="Node3D" parent="."]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot"]
+visible = false
 mesh = SubResource("CapsuleMesh_jox16")
+
+[node name="teacherMesh" parent="Pivot" instance=ExtResource("2_tc4lm")]
 
 [node name="Area3D" type="Area3D" parent="."]
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b35a4hduwhm0t"]
+[gd_scene load_steps=13 format=3 uid="uid://b35a4hduwhm0t"]
 
 [ext_resource type="Script" uid="uid://btmogmf7bawlv" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b2tb5kvw1hsgx" path="res://Scenes/player.tscn" id="1_bo1nx"]
@@ -9,8 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://cpxmev7qj8bw7" path="res://Scenes/Collectibles/dragon_ball.tscn" id="5_344ge"]
 [ext_resource type="PackedScene" uid="uid://dxbneanuy45cj" path="res://Scenes/Enemies/teacher.tscn" id="6_6bp64"]
 [ext_resource type="PackedScene" uid="uid://b31cprm2mwyc" path="res://Scenes/Enemies/hod.tscn" id="6_21xkr"]
-[ext_resource type="PackedScene" uid="uid://dwxno78mk2kcf" path="res://Scenes/Enemies/donalTrump.tscn" id="9_hptm8"]
-[ext_resource type="PackedScene" uid="uid://dpovjb2s3jpny" path="res://Scenes/Enemies/something.tscn" id="10_d1ilt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_344ge"]
 size = Vector3(1, 0.1, 200)
@@ -20,7 +18,7 @@ size = Vector3(1, 0.1, 200)
 [sub_resource type="BoxMesh" id="BoxMesh_ynf5e"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_6bp64")
-size = Vector3(1, 0.1, 200)
+size = Vector3(1.25, 0.1, 200)
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_8gbba")
@@ -31,8 +29,6 @@ coin_scene = ExtResource("4_21xkr")
 dragon_ball_scene = ExtResource("5_344ge")
 hod_scene = ExtResource("6_21xkr")
 teacher_scene = ExtResource("6_6bp64")
-trump_scene = ExtResource("9_hptm8")
-glbTrump = ExtResource("10_d1ilt")
 
 [node name="Player" parent="." instance=ExtResource("1_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -51,7 +47,7 @@ transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 5, 0)
 [node name="Enviroment" type="Node" parent="."]
 
 [node name="leftLane" type="StaticBody3D" parent="Enviroment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, -0.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, -0.05, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/leftLane"]
 shape = SubResource("BoxShape3D_344ge")
@@ -69,7 +65,7 @@ shape = SubResource("BoxShape3D_344ge")
 mesh = SubResource("BoxMesh_ynf5e")
 
 [node name="rightLane" type="StaticBody3D" parent="Enviroment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.05, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.05, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enviroment/rightLane"]
 shape = SubResource("BoxShape3D_344ge")

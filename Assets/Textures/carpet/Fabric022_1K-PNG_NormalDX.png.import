@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmhsxu4nrrh2q"
-path="res://.godot/imported/trump_dif_txt.png-89a617cf348e3011bdea1e8234e5e55d.ctex"
+uid="uid://bwk7vr1b1ssje"
+path="res://.godot/imported/Fabric022_1K-PNG_NormalDX.png-ad5b459f97ce09f392c057becc168320.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/donald-trump-running/textures/trump_dif_txt.png"
-dest_files=["res://.godot/imported/trump_dif_txt.png-89a617cf348e3011bdea1e8234e5e55d.ctex"]
+source_file="res://Assets/Textures/carpet/Fabric022_1K-PNG_NormalDX.png"
+dest_files=["res://.godot/imported/Fabric022_1K-PNG_NormalDX.png-ad5b459f97ce09f392c057becc168320.ctex"]
 
 [params]
 

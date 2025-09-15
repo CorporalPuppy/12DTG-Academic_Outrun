@@ -2,11 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cjqk8kb14yfeg" path="res://Scripts/hod.gd" id="1_4i8rs"]
 [ext_resource type="PackedScene" uid="uid://djb3crpt6oa5k" path="res://Scenes/Projectiles/marker.tscn" id="2_qn746"]
+[ext_resource type="PackedScene" uid="uid://epxh38104dub" path="res://Blender Assets/teacher.blend" id="3_in6my"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tlhl3"]
-height = 1.7
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_tlhl3"]
 height = 1.7
 
 [node name="HOD" type="CharacterBody3D" groups=["Enemies"]]
@@ -18,8 +16,7 @@ shape = SubResource("CapsuleShape3D_tlhl3")
 
 [node name="Pivot" type="Node3D" parent="."]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot"]
-mesh = SubResource("CapsuleMesh_tlhl3")
+[node name="mesh" parent="Pivot" instance=ExtResource("3_in6my")]
 
 [node name="abilityTimer" type="Timer" parent="."]
 

@@ -4,14 +4,18 @@ const JUMP_VELOCITY = 4.5
 
 var speed = 9
 
-var left_lane_x_position = -1.5
-var right_lane_x_position = 1.5
-var middle_lane_x_position = 0
+var lane_positions = [0,0,0]
 
 signal hit
 signal coin_collected
 
 var can_slide = true
+
+
+func _ready() -> void:
+	var enviroment_lanes = get_parent().get_node("Enviroment").get_children()
+	for i in range(len(enviroment_lanes)):
+		lane_positions[i] = enviroment_lanes[i].global_position.x
 
 
 func _physics_process(delta: float) -> void:
@@ -39,16 +43,16 @@ func _physics_process(delta: float) -> void:
 		slide()
 
 	# Code that controls and set the player side to side movement
-	if Input.is_action_just_pressed("ui_right") and position.x != right_lane_x_position:
-		if position.x == middle_lane_x_position:
-			position.x = right_lane_x_position
+	if Input.is_action_just_pressed("ui_right") and position.x != lane_positions[2]:
+		if position.x == lane_positions[1]:
+			position.x = lane_positions[2]
 		else:
-			position.x = middle_lane_x_position
-	elif Input.is_action_just_pressed("ui_left") and position.x != left_lane_x_position:
-		if position.x == middle_lane_x_position:
-			position.x = left_lane_x_position
+			position.x = lane_positions[1]
+	elif Input.is_action_just_pressed("ui_left") and position.x != lane_positions[0]:
+		if position.x == lane_positions[1]:
+			position.x = lane_positions[0]
 		else:
-			position.x = middle_lane_x_position
+			position.x = lane_positions[1]
 
 	#Code that moves the player forward
 	velocity.z = -1 * speed

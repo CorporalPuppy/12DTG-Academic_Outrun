@@ -10,8 +10,6 @@ extends Node3D
 # Enemies
 @export var hod_scene: PackedScene
 @export var teacher_scene: PackedScene
-@export var trump_scene: PackedScene
-@export var glbTrump: PackedScene
 
 # Enviroment Assignments
 var lanes
@@ -44,7 +42,7 @@ func _ready() -> void:
 	
 	$UI/gameplayUI.visible = true
 	$UI/pauseMenu.visible = false
-	instance_enemy(glbTrump)  #instance the enemy
+	instance_enemy(hod_scene)  #instance the enemy
 
 
 func _process(delta: float) -> void:
@@ -177,7 +175,6 @@ func instance_enemy(cur_enemy):
 	var player_node = get_node("Player").global_position
 
 	enemy.global_position = Vector3(player_node.x, 5, (player_node.z + teacher_displacement))
-	enemy.global_rotation.y = 180
 	add_child(enemy)
 	current_enemy = enemy
 
