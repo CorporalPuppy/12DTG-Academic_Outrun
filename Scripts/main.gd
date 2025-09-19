@@ -10,6 +10,8 @@ extends Node3D
 # Enemies
 @export var hod_scene: PackedScene
 @export var teacher_scene: PackedScene
+# Enviroment
+@export var floor_scene: PackedScene
 
 # Enviroment Assignments
 var lanes
@@ -31,6 +33,9 @@ var spawn_distance_conition = 5
 
 
 func _ready() -> void:
+	for i in range(0, -100, -1):
+		generate_terrain(i)
+	
 	Global.hit.connect(on_enemy_shoot)
 	
 	lanes = [$Enviroment/leftLane, $Enviroment/centerLane, $Enviroment/rightLane]
@@ -42,7 +47,7 @@ func _ready() -> void:
 	
 	$UI/gameplayUI.visible = true
 	$UI/pauseMenu.visible = false
-	instance_enemy(hod_scene)  #instance the enemy
+	instance_enemy(teacher_scene)  #instance the enemy
 
 
 func _process(delta: float) -> void:
@@ -74,9 +79,9 @@ func _process(delta: float) -> void:
 	if current_enemy:
 		current_enemy.global_position.z = $Player.global_position.z + teacher_displacement
 
-	# Move enviroment alongside player
-	for lane in $Enviroment.get_children():
-		lane.position.z = $Player.global_position.z
+	## Move enviroment alongside player
+	#for lane in $Enviroment.get_children():
+		#lane.position.z = $Player.global_position.z
 	# Fix camera to center lane
 	$Player/Camera3D.global_position.x = 0
 	
@@ -86,6 +91,17 @@ func _process(delta: float) -> void:
 	$UI/gameplayUI/CoinsCollected.text = str(coins_collected)
 	$UI/gameplayUI/HighestScore.text = str(Global.highest_score)
 	delete_old_obstacles()
+
+
+func generate_terrain(z_position):
+	var tile_positions = [-2.5, -2, -1.5, -0.5, 0, 0.5, 1.5, 2, 2.5]
+	
+	for i in range(len(tile_positions)):
+		var generated_tile = floor_scene.instantiate()
+		$Enviroment.add_child(generated_tile)
+		generated_tile.global_position.x = tile_positions[i]
+		generated_tile.global_position.z = z_position
+	
 
 
 func show_pause_menu():
@@ -216,7 +232,7 @@ func instance_entities():
 			local_entities.append(new_dragon_ball)
 
 	# Set lanes to each available lane
-	var available_lanes = $Enviroment.get_children()
+	var available_lanes = [-2, 0, 2]
 	var lane_assignments = []
 	for i in range(len(local_entities)):
 		var assigned = available_lanes.pick_random()
@@ -225,7 +241,7 @@ func instance_entities():
 
 	# Set the entities position to the lanes assigned
 	for i in range(len(local_entities)):
-		local_entities[i].global_position = Vector3(lane_assignments[i].global_position.x, standard_height_position, $Player.global_position.z - spawn_distance)
+		local_entities[i].global_position = Vector3(lane_assignments[i], standard_height_position, $Player.global_position.z - spawn_distance)
 
 
 func _on_phase_timer_timeout() -> void:

@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://dxbneanuy45cj"]
 
 [ext_resource type="Script" uid="uid://bambe3ekbeomt" path="res://Scripts/teacher.gd" id="1_qcajg"]
-[ext_resource type="PackedScene" uid="uid://epxh38104dub" path="res://Blender Assets/teacher.blend" id="2_tc4lm"]
+[ext_resource type="PackedScene" uid="uid://epxh38104dub" path="res://Assets/Blender Files/teacher.blend" id="2_tc4lm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jox16"]
 height = 1.7

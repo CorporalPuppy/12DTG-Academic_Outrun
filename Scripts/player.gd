@@ -2,20 +2,14 @@ extends CharacterBody3D
 
 const JUMP_VELOCITY = 4.5
 
-var speed = 9
+var speed = 9 #defualt 9
 
-var lane_positions = [0,0,0]
+var lane_positions = [-2, 0, 2]
 
 signal hit
 signal coin_collected
 
 var can_slide = true
-
-
-func _ready() -> void:
-	var enviroment_lanes = get_parent().get_node("Enviroment").get_children()
-	for i in range(len(enviroment_lanes)):
-		lane_positions[i] = enviroment_lanes[i].global_position.x
 
 
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbk58bfy231qs"]
+
+[ext_resource type="PackedScene" uid="uid://bw46vdyhwq1u7" path="res://Assets/Blender Files/floor.blend" id="1_ktbf0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3tesq"]
+size = Vector3(0.5, 0.2, 1)
+
+[node name="carpetTile" type="StaticBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="floor" parent="MeshInstance3D" instance=ExtResource("1_ktbf0")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_3tesq")

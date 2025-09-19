@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bp8vgq2nms22t"]
 
-[ext_resource type="PackedScene" uid="uid://5njprfdxxiij" path="res://Blender Assets/student.blend" id="1_nqmt3"]
+[ext_resource type="PackedScene" uid="uid://5njprfdxxiij" path="res://Assets/Blender Files/student.blend" id="1_nqmt3"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_eauxb"]
 radius = 0.25
