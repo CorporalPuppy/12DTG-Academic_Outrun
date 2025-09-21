@@ -15,6 +15,7 @@ extends Node3D
 
 # Enviroment Assignments
 var lanes
+var tile_position = [-2, 0, 2]
 
 # Run Leaderboard Stats
 var coins_collected = 0
@@ -33,8 +34,7 @@ var spawn_distance_conition = 5
 
 
 func _ready() -> void:
-	for i in range(0, -100, -1):
-		generate_terrain(i)
+	generate_terrain(0)
 	
 	Global.hit.connect(on_enemy_shoot)
 	
@@ -51,6 +51,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	print(len($Enviroment.get_children()))
+	check_terrain_load()
 	# handle pause menu
 	if Input.is_action_just_pressed("pressed_escape"):
 		show_pause_menu()
@@ -93,16 +95,34 @@ func _process(delta: float) -> void:
 	delete_old_obstacles()
 
 
-func generate_terrain(z_position):
-	var tile_positions = [-2.5, -2, -1.5, -0.5, 0, 0.5, 1.5, 2, 2.5]
+func check_terrain_load():
+	var player_pos = get_node("Player").global_position
+	var distance_to_load = 10
+	var delete_useless_tiles_distance = 10
+	var tiles = $Enviroment.get_children()
+
+	# generate new_tiles
+	if player_pos.z < tiles[len(tiles)-1].global_position.z + distance_to_load:
+		# generate tile
+		generate_terrain((tiles[len(tiles)-1].global_position.z - 1))
 	
-	for i in range(len(tile_positions)):
+	# delete old tiles
+	tiles = $Enviroment.get_children()
+	player_pos = get_node("Player").global_position
+	if player_pos.z < tiles[0].global_position.z - delete_useless_tiles_distance:
+		tiles = $Enviroment.get_children()
+		
+		for i in range(0, len(tile_position), 1):
+			tiles[i].queue_free()
+
+
+func generate_terrain(z_position):
+	for i in range(len(tile_position)):
 		var generated_tile = floor_scene.instantiate()
 		$Enviroment.add_child(generated_tile)
-		generated_tile.global_position.x = tile_positions[i]
+		generated_tile.global_position.x = tile_position[i]
 		generated_tile.global_position.z = z_position
 	
-
 
 func show_pause_menu():
 	pass
@@ -232,7 +252,7 @@ func instance_entities():
 			local_entities.append(new_dragon_ball)
 
 	# Set lanes to each available lane
-	var available_lanes = [-2, 0, 2]
+	var available_lanes = tile_position.duplicate(true)
 	var lane_assignments = []
 	for i in range(len(local_entities)):
 		var assigned = available_lanes.pick_random()
