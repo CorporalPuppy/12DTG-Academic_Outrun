@@ -4,8 +4,6 @@ const JUMP_VELOCITY = 4.5
 
 var speed = 9 #defualt 9
 
-var lane_positions = [-2, 0, 2]
-
 signal hit
 signal coin_collected
 
@@ -37,19 +35,19 @@ func _physics_process(delta: float) -> void:
 		slide()
 
 	# Code that controls and set the player side to side movement
-	if Input.is_action_just_pressed("ui_right") and position.x != lane_positions[2]:
-		if position.x == lane_positions[1]:
-			position.x = lane_positions[2]
+	if Input.is_action_just_pressed("ui_right") and position.x != Global.global_tile_positions[2]:
+		if position.x == Global.global_tile_positions[1]:
+			position.x = Global.global_tile_positions[2]
 		else:
-			position.x = lane_positions[1]
-	elif Input.is_action_just_pressed("ui_left") and position.x != lane_positions[0]:
-		if position.x == lane_positions[1]:
-			position.x = lane_positions[0]
+			position.x = Global.global_tile_positions[1]
+	elif Input.is_action_just_pressed("ui_left") and position.x != Global.global_tile_positions[0]:
+		if position.x == Global.global_tile_positions[1]:
+			position.x = Global.global_tile_positions[0]
 		else:
-			position.x = lane_positions[1]
+			position.x = Global.global_tile_positions[1]
 
 	#Code that moves the player forward
-	velocity.z = -1 * speed
+	velocity.z = 1 * speed
 	move_and_slide()
 
 

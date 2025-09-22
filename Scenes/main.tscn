@@ -26,11 +26,11 @@ floor_scene = ExtResource("11_d1ilt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
-transform = Transform3D(1, 0, 0, 0, 0.87462, 0.48481, 0, -0.48481, 0.87462, 0, 7, 8)
+transform = Transform3D(-1, 4.23834e-08, -7.64617e-08, 0, 0.87462, 0.48481, 8.74228e-08, 0.48481, -0.87462, 0, 7, -8)
 fov = 50.0
 
 [node name="Camera3D2" type="Camera3D" parent="Player"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 73.5, 0)
+transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 0, 73.5, 0)
 visible = false
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
@@ -41,6 +41,12 @@ transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 5, 0)
 [node name="Collectibles" type="Node" parent="."]
 
 [node name="Enviroment" type="Node" parent="."]
+
+[node name="leftLane" type="Node" parent="Enviroment"]
+
+[node name="middleLane" type="Node" parent="Enviroment"]
+
+[node name="rightLane" type="Node" parent="Enviroment"]
 
 [node name="Timers" type="Node" parent="."]
 

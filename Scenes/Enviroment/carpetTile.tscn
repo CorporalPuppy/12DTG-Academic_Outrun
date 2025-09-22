@@ -1,15 +1,27 @@
-[gd_scene load_steps=3 format=3 uid="uid://dbk58bfy231qs"]
+[gd_scene load_steps=5 format=3 uid="uid://dbk58bfy231qs"]
 
 [ext_resource type="PackedScene" uid="uid://bw46vdyhwq1u7" path="res://Assets/Blender Files/floor.blend" id="1_ktbf0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3tesq"]
+size = Vector3(1.5, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tesq"]
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3tesq"]
 size = Vector3(1.5, 0.2, 1)
 
 [node name="carpetTile" type="StaticBody3D"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="redCarpet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+visible = false
+mesh = SubResource("BoxMesh_3tesq")
+surface_material_override/0 = SubResource("StandardMaterial3D_3tesq")
 
-[node name="floor" parent="MeshInstance3D" instance=ExtResource("1_ktbf0")]
+[node name="carpet" type="MeshInstance3D" parent="."]
+
+[node name="floor" parent="carpet" instance=ExtResource("1_ktbf0")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)

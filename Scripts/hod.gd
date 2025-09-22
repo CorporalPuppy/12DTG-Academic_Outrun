@@ -38,9 +38,6 @@ func _physics_process(delta: float) -> void:
 
 
 func change_lane(target_lane):
-	var player_pos = get_parent().get_child(0).global_position.x
-	var direction 
-	
 	# change velocity direction towards the target lane 
 	if target_lane < 0:  # player is at the left
 		velocity.x = -1 * speed
@@ -59,12 +56,8 @@ func start_shooting():
 	
 
 func _on_timer_timeout() -> void:
-	shoot()
+	Global.disable_current_lane.emit()
 	$abilityTimer.stop()
-
-
-func shoot():
-	Global.hit.emit()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
