@@ -56,7 +56,6 @@ wait_time = 5.0
 [node name="UI" type="Node" parent="."]
 
 [node name="gameplayUI" type="Control" parent="UI"]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -118,6 +117,32 @@ text = "HOME"
 layout_mode = 2
 text = "OPTIONS"
 
+[node name="hodIndication" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="leftScreen" type="ColorRect" parent="UI/hodIndication"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 850.0
+color = Color(1, 0.00784314, 0, 0)
+
+[node name="middleScreen" type="ColorRect" parent="UI/hodIndication"]
+layout_mode = 0
+offset_left = 300.0
+offset_right = 600.0
+offset_bottom = 850.0
+color = Color(1, 0, 0, 0)
+
+[node name="rightScreen" type="ColorRect" parent="UI/hodIndication"]
+layout_mode = 0
+offset_left = 600.0
+offset_right = 900.0
+offset_bottom = 850.0
+color = Color(1, 0, 0, 0)
+
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
-[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="obstacle_collided" from="Player" to="." method="on_obstacle_collision"]
 [connection signal="timeout" from="Timers/Phase Timer" to="." method="_on_phase_timer_timeout"]

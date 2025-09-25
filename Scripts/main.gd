@@ -14,8 +14,8 @@ extends Node3D
 @export var floor_scene: PackedScene
 
 # Enviroment Assignments
-var tiles_to_load = [-2, 0, 2]
-var tiles = []
+var tiles_to_load = [-2, 0, 2]  # x positions of tiles that should be generated (not neccesailry complete)
+var tiles = []  # contains z positions of all tiles
 
 # Run Leaderboard Stats
 var coins_collected = 0
@@ -35,7 +35,7 @@ func _ready() -> void:
 	for i in range(len(tiles_to_load)):
 		generate_terrain(0, tiles_to_load[i])
 	
-	Global.disable_current_lane.connect(on_hod_ability)
+	Global.disable_current_lane.connect(on_hod_ability_released)
 	
 	if Global.current_phase > 1:
 		for i in range(Global.current_phase - 1):
@@ -45,11 +45,11 @@ func _ready() -> void:
 	
 	$UI/gameplayUI.visible = true
 	$UI/pauseMenu.visible = false
-	instance_enemy(teacher_scene)  #instance the enemy
+	instance_enemy(hod_scene)  #instance the enemy
 
 
 func _process(delta: float) -> void:
-	check_loaded_terrains()
+	
 	# handle pause menu
 	if Input.is_action_just_pressed("pressed_escape"):
 		show_pause_menu()
@@ -90,12 +90,14 @@ func _process(delta: float) -> void:
 	$UI/gameplayUI/DistanceTravelled.text = str(round(distance_travelled))
 	$UI/gameplayUI/CoinsCollected.text = str(coins_collected)
 	$UI/gameplayUI/HighestScore.text = str(Global.highest_score)
+	
 	delete_old_obstacles()
+	check_loaded_terrains()
 
 
 func check_loaded_terrains():
 	var player_pos = get_node("Player").global_position
-	var load_distance = 5
+	var load_distance = 100
 	var unload_distance = 5
 
 	var max_num = tiles.max()
@@ -104,7 +106,7 @@ func check_loaded_terrains():
 	# generate tiles
 	if player_pos.z > max_num - load_distance:
 		for i in range(len(tiles_to_load)):
-			generate_terrain(max_num + 1, tiles_to_load[i])
+			generate_terrain(max_num + 5, tiles_to_load[i])
 	
 	# delete tiles
 	if min_num < player_pos.z - unload_distance:
@@ -133,8 +135,9 @@ func show_pause_menu():
 
 
 func delete_old_obstacles():
+	var unload_distance = 5
 	for obstacle in $Obstacles.get_children():
-		if obstacle.global_position.z > $Player.global_position.z + 10:
+		if obstacle.global_position.z < $Player.global_position.z - unload_distance:
 			obstacle.queue_free()
 
 
@@ -148,71 +151,43 @@ func toggle_tile_collider(tile):
 					mesh.disabled = true
 
 
-func flicker_tile(target_tile):
-	var flicker_length = 0.25
-	var duration = 2
+func indicate_hod_ability(x_value_tiles):
+	#if x_value_tiles > 0:  # on the left
+		#for tile in $Enviroment/leftLane.get_children():
+			#if tile:
+				#if tile.global_position.z < $Player.global_position.z and tile.global_position.z :
+					#if tile:
+						#tile.flicker(1)
+						#await get_tree().create_timer(0.5).timeout
+	#elif x_value_tiles < 0:
+		#for tile in $Enviroment/rightLane.get_children():
+			#if tile:
+				#tile.flicker(1)
+				#await get_tree().create_timer(0.5).timeout
+	#else:
+		#for tile in $Enviroment/middleLane.get_children():
+			#if tile:
+				#tile.flicker(1)
+				#await get_tree().create_timer(0.5).timeout
 	
-	# turns everything else to white
-	for tile in $Enviroment.get_children():
-		if target_tile && tile:
-			print(tile.global_position.x)
-			print(target_tile.global_position.x)
-			if tile.global_position.x != target_tile.global_position.x:  # meaning not the lane
-				toggle_tile_color(tile, false)
-			# create flicker effect
-			else:
-				for i in range(3):
-					toggle_tile_color(tile, true)
-					await get_tree().create_timer(flicker_length).timeout
-					toggle_tile_color(tile, false)
-					await get_tree().create_timer(flicker_length).timeout
-		
-	# disable lane
-	toggle_tile_color(target_tile, true)
-	toggle_tile_collider(target_tile)
-	
-	await get_tree().create_timer(duration).timeout
-	toggle_tile_collider(target_tile)
-	toggle_tile_color(target_tile, false)
-	
-	Global.finished_shooting.emit()
+	Global.finished_hod_ability.emit()
 
 
-func on_hod_ability():
+func on_hod_ability_released():
+	var show_red_color = Color(255,0,0,255)
+	var hide_red_color = Color(255,0,0,0)
 	# find enemy node under main tree
 	for child in get_children():
 		if child.is_in_group("Enemies"):
-			if child.global_position.x < 0:
-				for tile in $Enviroment.get_children():
-					if tile.global_position.x < 0:
-						flicker_tile(tile)
-
-
-			elif child.global_position.x > 0:
-				for tile in $Enviroment.get_children():
-					if tile.global_position.x > 0:
-						flicker_tile(tile)
-
-
-			else:
-				for tile in $Enviroment.get_children():
-					if tile.global_position.x == 0:
-						flicker_tile(tile)
-
-
-func toggle_tile_color(tile, turn_red):
-	"""
-	This function will set the surface material color of the lane given
-	lane: the root node of the lane (staticbody)
-	color: the color we will set it at 
-	"""
-	if tile:
-		if turn_red:  # meaning turn red
-			tile.get_child(0).visible = true
-			tile.get_child(1).visible = false
-		else:
-			tile.get_child(0).visible = false
-			tile.get_child(1).visible = true
+			if child.global_position.x < 0:  # on the left
+				$UI/hodIndication/leftScreen.color = show_red_color
+				indicate_hod_ability(Global.global_tile_positions[0])
+			elif child.global_position.x > 0:  # on the right
+				$UI/hodIndication/rightScreen.color = show_red_color
+				indicate_hod_ability(Global.global_tile_positions[2])
+			else:  # at the middle
+				$UI/hodIndication/middleScreen.color = show_red_color
+				indicate_hod_ability(Global.global_tile_positions[1])
 
 
 func increase_difficulty():
@@ -220,7 +195,7 @@ func increase_difficulty():
 	$Player.speed += 4
 
 
-func _on_player_hit() -> void:
+func on_obstacle_collision() -> void:
 	# update highest score
 	if distance_travelled > Global.highest_score:
 		Global.highest_score = distance_travelled
@@ -250,7 +225,7 @@ func instance_entities():
 	var obstacle_chances = rng.randi_range(1, 1)
 
 	var standard_height_position = 0.8
-	var max_row_capacity = 3
+	var max_row_capacity = len(tiles_to_load)
 	
 	# Spawn based on chances
 	var local_entities = []
@@ -275,18 +250,11 @@ func instance_entities():
 			$Collectibles.add_child(new_dragon_ball)
 			local_entities.append(new_dragon_ball)
 
-
 	# Set lanes to each available lane
-	var available_lanes = Global.global_tile_positions.duplicate(true)
-	var lane_assignments = []
+	var available_lanes = tiles_to_load.duplicate(true)
+	available_lanes.shuffle()
 	for i in range(len(local_entities)):
-		var assigned = available_lanes.pick_random()
-		lane_assignments.append(assigned)
-		available_lanes.erase(assigned)
-
-	# Set the entities position to the lanes assigned
-	for i in range(len(local_entities)):
-		local_entities[i].global_position = Vector3(lane_assignments[i], standard_height_position, $Player.global_position.z + spawn_distance)
+		local_entities[i].global_position = Vector3(available_lanes[i], standard_height_position, $Player.global_position.z + spawn_distance)
 
 
 func _on_phase_timer_timeout() -> void:

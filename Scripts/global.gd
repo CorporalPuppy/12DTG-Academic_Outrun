@@ -5,7 +5,7 @@ var highest_score = 0
 var current_phase = 0
 
 signal disable_current_lane
-signal finished_shooting
+signal finished_hod_ability
 
 var current_player_lane
 

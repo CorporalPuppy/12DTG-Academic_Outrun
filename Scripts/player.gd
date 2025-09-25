@@ -4,7 +4,7 @@ const JUMP_VELOCITY = 4.5
 
 var speed = 9 #defualt 9
 
-signal hit
+signal obstacle_collided
 signal coin_collected
 
 var can_slide = true
@@ -72,7 +72,7 @@ func dragonBallCollected():
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.get_parent().is_in_group("Obstacles"):
-		hit.emit()
+		obstacle_collided.emit()
 
 	elif area.name == "coin_hitbox" and area.get_parent().is_in_group("Collectibles"):
 		coin_collected.emit()

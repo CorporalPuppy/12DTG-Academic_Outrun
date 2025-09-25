@@ -13,7 +13,7 @@ var increment_speed = 0.1
 func _ready() -> void:
 	current_player_lane = get_parent().get_child(0).global_position.x
 	$abilityTimer.start()
-	Global.finished_shooting.connect(start_shooting)
+	Global.finished_hod_ability.connect(start_shooting)
 
 
 func _physics_process(delta: float) -> void:
@@ -48,7 +48,6 @@ func change_lane(target_lane):
 			velocity.x = 1 * speed
 		else:
 			velocity.x = -1 * speed
-
 
 
 func start_shooting():
