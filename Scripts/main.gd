@@ -30,8 +30,14 @@ var last_player_pos = Vector3.ZERO
 
 var spawn_distance_conition = 5
 
-
 func _ready() -> void:
+	# set camera position
+	$Player/Camera3D.position = Vector3(0, 7, -8)
+	$Player/Camera3D.rotation = Vector3(-29,-180,0)
+	
+	print($Player/Camera3D.position)
+	print($Player/Camera3D.rotation)
+	# load initial tiles
 	for i in range(len(tiles_to_load)):
 		generate_terrain(0, tiles_to_load[i])
 	
@@ -81,7 +87,9 @@ func _process(delta: float) -> void:
 	# update enemy following distance after initial show
 	if time_elapsed > 3 and ($Player.global_position.z - get_child(-1).global_position.z) < 4:
 		enemy_following_distance += 5 * delta
-
+	else:
+		$Player/Camera3D.position = Vector3(0, 3.5, -5.5)
+		$Player/Camera3D.rotation = Vector3(-14,-180,0)
 
 	# Fix camera to center lane
 	$Player/Camera3D.global_position.x = 0
