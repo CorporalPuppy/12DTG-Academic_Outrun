@@ -6,7 +6,6 @@ var speed = 9
 var goal_direction = 0
 
 var current_player_lane
-
 var increment_speed = 0.1
 
 
@@ -23,12 +22,15 @@ func _physics_process(delta: float) -> void:
 		goal_direction = current_player_lane
 		change_lane(goal_direction)
 
-	if (global_position.x > (goal_direction-0.1)) and (global_position.x < (goal_direction+0.05)):
+	if (global_position.x > (goal_direction-increment_speed)) and (global_position.x < (goal_direction+0.05)):
 		velocity.x = 0
 
+	if not is_on_floor():
+		velocity.y += get_gravity().y + delta
+
 	# maintain hod y position
-	if not is_on_floor() and global_position.y < -3:
-		global_position.y = 2.5
+	if global_position.y < -3:
+		global_position.y = 5
 		
 	# Add the gravity.
 	if not is_on_floor():
@@ -60,5 +62,7 @@ func _on_timer_timeout() -> void:
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Obstacles"):
+	print(body.name)
+	if body.get_parent().is_in_group("Obstacles"):
+		print(body)
 		body.queue_free()

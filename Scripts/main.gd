@@ -22,7 +22,7 @@ var coins_collected = 0
 var distance_travelled = 0
 
 var spawn_distance = 30  # distance from the player the obstacles are spawned
-var teacher_displacement = 1.4  # distance of player from chaser
+var enemy_following_distance = 1.4  # distance of player from chaser - 1.4 (Close), 4 (Not Seen)
 
 var time_elapsed = 0
 
@@ -45,11 +45,10 @@ func _ready() -> void:
 	
 	$UI/gameplayUI.visible = true
 	$UI/pauseMenu.visible = false
-	instance_enemy(hod_scene)  #instance the enemy
+	instance_enemy(teacher_scene)  #instance the enemy
 
 
 func _process(delta: float) -> void:
-	
 	# handle pause menu
 	if Input.is_action_just_pressed("pressed_escape"):
 		show_pause_menu()
@@ -77,11 +76,13 @@ func _process(delta: float) -> void:
 	# Keeps the teacher's position the same distance to the player
 	for child in get_children():
 		if child.is_in_group("Enemies"):
-			child.global_position.z = $Player.global_position.z - teacher_displacement
+			child.global_position.z = $Player.global_position.z - enemy_following_distance
+	
+	# update enemy following distance after initial show
+	if time_elapsed > 3 and ($Player.global_position.z - get_child(-1).global_position.z) < 4:
+		enemy_following_distance += 5 * delta
 
-	## Move enviroment alongside player
-	#for lane in $Enviroment.get_children():
-		#lane.position.z = $Player.global_position.z
+
 	# Fix camera to center lane
 	$Player/Camera3D.global_position.x = 0
 	
@@ -98,7 +99,7 @@ func _process(delta: float) -> void:
 func check_loaded_terrains():
 	var player_pos = get_node("Player").global_position
 	var load_distance = 100
-	var unload_distance = 5
+	var unload_distance = 10
 
 	var max_num = tiles.max()
 	var min_num = tiles.min()
@@ -196,11 +197,18 @@ func increase_difficulty():
 
 
 func on_obstacle_collision() -> void:
-	# update highest score
-	if distance_travelled > Global.highest_score:
-		Global.highest_score = distance_travelled
-		
-	get_tree().reload_current_scene()
+	# clear immediate area around the player
+	for obstacle in $Obstacles.get_children():
+		obstacle.queue_free()
+	for collectible in $Collectibles.get_children():
+		collectible.queue_free()
+	
+	## old system
+	## update highest score
+	#if distance_travelled > Global.highest_score:
+		#Global.highest_score = distance_travelled
+	#
+	#get_tree().reload_current_scene()
 
 
 func _on_player_coin_collected() -> void:
@@ -208,10 +216,12 @@ func _on_player_coin_collected() -> void:
 
 
 func instance_enemy(cur_enemy):
+	var initial_height_spawn = 10
 	var enemy = cur_enemy.instantiate()
 	var player_pos = $Player.global_position
+
 	add_child(enemy)
-	enemy.global_position = Vector3(player_pos.x , 5, (player_pos.z - teacher_displacement))
+	enemy.global_position = Vector3(player_pos.x , initial_height_spawn, (player_pos.z - enemy_following_distance))
 
 
 func instance_entities():

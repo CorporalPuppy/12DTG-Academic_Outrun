@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://epxh38104dub" path="res://Assets/Blender Files/teacher.blend" id="3_in6my"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tlhl3"]
-height = 1.7
+radius = 0.6
+height = 2.04
 
 [node name="HOD" type="CharacterBody3D" groups=["Enemies"]]
 script = ExtResource("1_4i8rs")
