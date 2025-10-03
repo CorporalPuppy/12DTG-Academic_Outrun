@@ -12,6 +12,7 @@ extends Node3D
 @export var teacher_scene: PackedScene
 # Enviroment
 @export var floor_scene: PackedScene
+@export var wall_scene: PackedScene
 
 # Enviroment Assignments
 var tiles_to_load = [-2, 0, 2]  # x positions of tiles that should be generated (not neccesailry complete)
@@ -136,24 +137,31 @@ func check_loaded_terrains():
 	
 	# delete tiles
 	if min_num < player_pos.z - unload_distance:
-		for lane in $Enviroment.get_children():
+		for lane in $Enviroment/tileFloors.get_children():
 			for tile in lane.get_children():
 				if tile.global_position.z == min_num:
 					tiles.erase(tile.global_position.z)
 					tile.queue_free()
+		for wall in $Enviroment/walls.get_children():
+			if wall.global_position.z == min_num:
+				wall.queue_free()
 
 
 func generate_terrain(z_position, x_position):
 	var generated_tile = floor_scene.instantiate()
 	if x_position < 0:
-		$Enviroment/leftLane.add_child(generated_tile)
+		$Enviroment/tileFloors/leftLane.add_child(generated_tile)
 	elif x_position > 0:
-		$Enviroment/rightLane.add_child(generated_tile)
+		$Enviroment/tileFloors/rightLane.add_child(generated_tile)
 	else:
-		$Enviroment/middleLane.add_child(generated_tile)
+		$Enviroment/tileFloors/middleLane.add_child(generated_tile)
 	generated_tile.global_position.x = x_position
 	generated_tile.global_position.z = z_position
 	tiles.append(generated_tile.global_position.z)
+	
+	var generated_wall = wall_scene.instantiate()
+	$Enviroment/walls.add_child(generated_wall)
+	generated_wall.global_position.z = z_position
 
 
 func delete_old_obstacles():
@@ -301,4 +309,5 @@ func _on_menu_button_pressed() -> void:
 
 
 func _on_restart_button_pressed() -> void:
+	Global.current_phase = 0
 	get_tree().reload_current_scene()

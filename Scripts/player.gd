@@ -14,24 +14,11 @@ var max_health = 2
 var health = 1  # contains the health
 
 
-
 func _physics_process(delta: float) -> void:
 	# handle health regeneration
 	if health < max_health and health != 0 and is_regenerating == false:
 		is_regenerating = true
 		$healthRegeneration.start()
-
-	#admin privilages
-	if Input.is_action_pressed("pressed_v"):
-		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
-			for node in obstacle.get_children():
-				if node is CollisionShape3D:
-					node.disabled = true
-	else:
-		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
-			for node in obstacle.get_children():
-				if node is CollisionShape3D:
-					node.disabled = false
 
 	# Add the gravity.
 	if not is_on_floor():
@@ -40,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-
+	# handle slide
 	if Input.is_action_just_pressed("pressed_down") and can_slide:
 		slide()
 
@@ -58,6 +45,7 @@ func _physics_process(delta: float) -> void:
 
 	#Code that moves the player forward
 	velocity.z = 1 * speed
+	
 	move_and_slide()
 
 
@@ -96,5 +84,7 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 func _on_health_regeneration_timeout() -> void:
 	is_regenerating = false
 	health += 1
-	get_parent().get_child(-2).play("move_camera_low")
+	for child in get_parent().get_children():
+		if child is AnimationPlayer:
+			child.play("move_camera_low")
 	get_parent().target_following_distance = 4.0

@@ -6,7 +6,9 @@ var current_player_lane
 var increment_speed = 0.1
 
 func _ready() -> void:
-	current_player_lane = get_parent().get_child(0).global_position.x
+	for child in get_parent().get_children():
+		if child is CharacterBody3D:
+			current_player_lane = child.global_position.x
 
 
 func _physics_process(delta: float) -> void:

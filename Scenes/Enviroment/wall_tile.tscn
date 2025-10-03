@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://drnu5nphffxet"]
+
+[ext_resource type="PackedScene" uid="uid://1qjm2ft25gc7" path="res://Assets/Blender Files/walls.blend" id="1_wxk0e"]
+
+[node name="wallTile" type="Node3D"]
+
+[node name="walls" parent="." instance=ExtResource("1_wxk0e")]
