@@ -301,6 +301,8 @@ libraries = {
 
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
 [connection signal="obstacle_collided" from="Player" to="." method="on_obstacle_collision"]
+[connection signal="pressed_left" from="Player" to="." method="_on_player_pressed_left"]
+[connection signal="pressed_right" from="Player" to="." method="_on_player_pressed_right"]
 [connection signal="timeout" from="Timers/Phase Timer" to="." method="_on_phase_timer_timeout"]
 [connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/menuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/restartButton" to="." method="_on_restart_button_pressed"]

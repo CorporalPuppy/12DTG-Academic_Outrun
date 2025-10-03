@@ -38,6 +38,9 @@ var is_paused = false
 
 @export var camera_displacement: float = 8.0
 @export var camera_height: float = 7
+var camera_x_position: float = 0.0
+var target_x_position: float = 0.0
+
 
 func _ready() -> void:
 	# load initial tiles
@@ -58,8 +61,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# handle camera positions
+	camera_x_position = lerp(camera_x_position, target_x_position, 5*delta)
 	$Camera3D.position.z = $Player.global_position.z - camera_displacement
 	$Camera3D.position.y = camera_height
+	$Camera3D.position.x = camera_x_position
+	
 	# handle pause menu logics
 	if Input.is_action_just_pressed("pressed_escape"):
 		$UI/pauseMenu.visible = !$UI/pauseMenu.visible
@@ -249,6 +256,7 @@ func on_obstacle_collision() -> void:
 		$UI/gameOver.visible = !$UI/gameOver.visible
 		is_paused = true
 
+
 func _on_player_coin_collected() -> void:
 	coins_collected += 1
 
@@ -316,3 +324,11 @@ func _on_menu_button_pressed() -> void:
 func _on_restart_button_pressed() -> void:
 	Global.current_phase = 0
 	get_tree().reload_current_scene()
+
+
+func _on_player_pressed_left(new_position: float) -> void:
+	target_x_position = new_position
+
+
+func _on_player_pressed_right(new_position: float) -> void:
+	target_x_position = new_position

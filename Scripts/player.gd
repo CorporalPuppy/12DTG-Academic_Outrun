@@ -6,6 +6,9 @@ var speed = 9 #defualt 9
 
 signal obstacle_collided
 signal coin_collected
+# movement signals
+signal pressed_left(new_position: float)
+signal pressed_right(new_position: float)
 
 var can_slide = true
 var is_regenerating = false
@@ -38,11 +41,14 @@ func _physics_process(delta: float) -> void:
 			position.x = Global.global_tile_positions[2]
 		else:
 			position.x = Global.global_tile_positions[1]
+		emit_signal('pressed_right', position.x)
+		
 	elif Input.is_action_just_pressed("ui_left") and position.x != Global.global_tile_positions[0]:
 		if position.x == Global.global_tile_positions[1]:
 			position.x = Global.global_tile_positions[0]
 		else:
 			position.x = Global.global_tile_positions[1]
+		emit_signal('pressed_left', position.x)
 
 	#Code that moves the player forward
 	velocity.z = 1 * speed
