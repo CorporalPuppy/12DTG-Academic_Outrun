@@ -15,6 +15,7 @@ var health = 1  # contains the health
 
 
 func _physics_process(delta: float) -> void:
+
 	# handle health regeneration
 	if health < max_health and health != 0 and is_regenerating == false:
 		is_regenerating = true

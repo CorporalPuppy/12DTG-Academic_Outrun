@@ -36,6 +36,9 @@ var time_elapsed = 0
 
 var is_paused = false
 
+@export var camera_displacement: float = 8.0
+@export var camera_height: float = 7
+
 func _ready() -> void:
 	# load initial tiles
 	for i in range(len(tiles_to_load)):
@@ -55,6 +58,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	$Camera3D.position.z = $Player.global_position.z - camera_displacement
+	$Camera3D.position.y = camera_height
 	# handle pause menu logics
 	if Input.is_action_just_pressed("pressed_escape"):
 		$UI/pauseMenu.visible = !$UI/pauseMenu.visible
@@ -118,7 +123,7 @@ func update_enemy_following_distance(delta):
 	if target_following_distance < enemy_following_distance:
 		transition_speed = 20
 	else:
-		transition_speed = 5
+		transition_speed = 1
 	enemy_following_distance = lerp(enemy_following_distance, target_following_distance, transition_speed * delta)
 
 
