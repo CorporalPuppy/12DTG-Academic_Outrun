@@ -21,22 +21,21 @@ var tiles = []  # contains z positions of all tiles
 var coins_collected = 0
 var distance_travelled = 0
 
-var spawn_distance = 30  # distance from the player the obstacles are spawned
+# following distance variables
 var enemy_following_distance = 1.4  # distance of player from chaser - 1.4 (Close), 4 (Not Seen)
+var target_following_distance = 1.4
+var finished_initial_transition = false
+
+# object instancing variables
+var last_player_pos = Vector3.ZERO
+var spawn_distance_condition = 5
+var spawn_distance = 30  # distance from the player the obstacles are spawned
 
 var time_elapsed = 0
 
-var last_player_pos = Vector3.ZERO
-
-var spawn_distance_conition = 5
+var is_paused = false
 
 func _ready() -> void:
-	# set camera position
-	$Player/Camera3D.position = Vector3(0, 7, -8)
-	$Player/Camera3D.rotation = Vector3(-29,-180,0)
-	
-	print($Player/Camera3D.position)
-	print($Player/Camera3D.rotation)
 	# load initial tiles
 	for i in range(len(tiles_to_load)):
 		generate_terrain(0, tiles_to_load[i])
@@ -55,9 +54,18 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# handle pause menu
+	# handle pause menu logics
 	if Input.is_action_just_pressed("pressed_escape"):
-		show_pause_menu()
+		$UI/pauseMenu.visible = !$UI/pauseMenu.visible
+		is_paused = !is_paused
+
+	if is_paused:
+		$Player.process_mode = Node.PROCESS_MODE_DISABLED
+		Engine.time_scale = 0
+	else:
+		$Player.process_mode = Node.PROCESS_MODE_INHERIT
+		Engine.time_scale = 1
+
 	# Handle player death by fall
 	if $Player.global_position.y < -10:
 		get_tree().reload_current_scene()
@@ -72,12 +80,13 @@ func _process(delta: float) -> void:
 	
 	# handle spawning
 	var current_pos = $Player.global_position
-	if abs(current_pos.z - last_player_pos.z) > spawn_distance_conition:
+	if abs(current_pos.z - last_player_pos.z) > spawn_distance_condition:
 		instance_entities()
 		last_player_pos = current_pos
 		
 	# update internal clock
-	time_elapsed += delta
+	if not is_paused:
+		time_elapsed += delta
 
 	# Keeps the teacher's position the same distance to the player
 	for child in get_children():
@@ -85,23 +94,31 @@ func _process(delta: float) -> void:
 			child.global_position.z = $Player.global_position.z - enemy_following_distance
 	
 	# update enemy following distance after initial show
-	if time_elapsed > 3 and ($Player.global_position.z - get_child(-1).global_position.z) < 4:
-		enemy_following_distance += 5 * delta
-	else:
-		$Player/Camera3D.position = Vector3(0, 3.5, -5.5)
-		$Player/Camera3D.rotation = Vector3(-14,-180,0)
+	if time_elapsed > 3 and finished_initial_transition == false:
+		target_following_distance = 4.0
+		$AnimationPlayer.play("move_camera_low")
+		finished_initial_transition = true
 
-	# Fix camera to center lane
-	$Player/Camera3D.global_position.x = 0
 	
 	# Update Current Run stats leaderboard
-	distance_travelled = $Player.global_position.z * -1
-	$UI/gameplayUI/DistanceTravelled.text = str(round(distance_travelled))
-	$UI/gameplayUI/CoinsCollected.text = str(coins_collected)
-	$UI/gameplayUI/HighestScore.text = str(Global.highest_score)
+	distance_travelled = $Player.global_position.z
+	$UI/gameplayUI/DistanceTravelled.text = "Score: " + str(round(distance_travelled))
+	$UI/gameplayUI/CoinsCollected.text = "Coins Collected: " + str(coins_collected)
+	$UI/gameplayUI/HighestScore.text = "Highest Score: " + str(Global.highest_score)
+	$UI/gameplayUI/currentHealth.text = "Health: " + str($Player.health)
 	
 	delete_old_obstacles()
 	check_loaded_terrains()
+	update_enemy_following_distance(delta)
+
+
+func update_enemy_following_distance(delta):
+	var transition_speed
+	if target_following_distance < enemy_following_distance:
+		transition_speed = 20
+	else:
+		transition_speed = 5
+	enemy_following_distance = lerp(enemy_following_distance, target_following_distance, transition_speed * delta)
 
 
 func check_loaded_terrains():
@@ -137,10 +154,6 @@ func generate_terrain(z_position, x_position):
 	generated_tile.global_position.x = x_position
 	generated_tile.global_position.z = z_position
 	tiles.append(generated_tile.global_position.z)
-
-
-func show_pause_menu():
-	pass
 
 
 func delete_old_obstacles():
@@ -211,13 +224,17 @@ func on_obstacle_collision() -> void:
 	for collectible in $Collectibles.get_children():
 		collectible.queue_free()
 	
-	## old system
-	## update highest score
-	#if distance_travelled > Global.highest_score:
-		#Global.highest_score = distance_travelled
-	#
-	#get_tree().reload_current_scene()
-
+	$Player.health -= 1
+	if $Player.health > 0:  # runs if user has more health
+		target_following_distance = 1.4
+		$AnimationPlayer.play("move_camera_high", -1, 5)
+	else:  # runs if user is finished or game over
+		# update highest score
+		if distance_travelled > Global.highest_score:
+			Global.highest_score = distance_travelled
+	
+		$UI/gameOver.visible = !$UI/gameOver.visible
+		is_paused = true
 
 func _on_player_coin_collected() -> void:
 	coins_collected += 1
@@ -277,3 +294,11 @@ func instance_entities():
 
 func _on_phase_timer_timeout() -> void:
 	increase_difficulty()
+
+
+func _on_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/mainMenu.tscn")
+
+
+func _on_restart_button_pressed() -> void:
+	get_tree().reload_current_scene()

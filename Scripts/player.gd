@@ -8,9 +8,19 @@ signal obstacle_collided
 signal coin_collected
 
 var can_slide = true
+var is_regenerating = false
+
+var max_health = 2
+var health = 1  # contains the health
+
 
 
 func _physics_process(delta: float) -> void:
+	# handle health regeneration
+	if health < max_health and health != 0 and is_regenerating == false:
+		is_regenerating = true
+		$healthRegeneration.start()
+
 	#admin privilages
 	if Input.is_action_pressed("pressed_v"):
 		for obstacle in get_tree().get_nodes_in_group("Obstacles"):
@@ -81,3 +91,10 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 	elif area.name == "dragonBallHitbox" and area.get_parent().is_in_group("Collectibles"):
 		dragonBallCollected()
 		area.get_parent().queue_free()
+
+
+func _on_health_regeneration_timeout() -> void:
+	is_regenerating = false
+	health += 1
+	get_parent().get_child(-2).play("move_camera_low")
+	get_parent().target_following_distance = 4.0

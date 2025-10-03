@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccpyblbwj5ql5"]
 
-[node name="Home" type="Node3D"]
+[node name="mainMenu" type="Node3D"]
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3

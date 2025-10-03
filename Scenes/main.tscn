@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b35a4hduwhm0t"]
+[gd_scene load_steps=15 format=3 uid="uid://b35a4hduwhm0t"]
 
 [ext_resource type="Script" uid="uid://btmogmf7bawlv" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b2tb5kvw1hsgx" path="res://Scenes/player.tscn" id="1_bo1nx"]
@@ -10,6 +10,96 @@
 [ext_resource type="PackedScene" uid="uid://dxbneanuy45cj" path="res://Scenes/Enemies/teacher.tscn" id="6_6bp64"]
 [ext_resource type="PackedScene" uid="uid://b31cprm2mwyc" path="res://Scenes/Enemies/hod.tscn" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://dbk58bfy231qs" path="res://Scenes/Enviroment/carpetTile.tscn" id="11_d1ilt"]
+
+[sub_resource type="Animation" id="Animation_hptm8"]
+resource_name = "move_camera_low"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 7, -8), Vector3(0, 3.5, -5.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.506145, 3.14159, 0), Vector3(-0.244346, 3.14159, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_d1ilt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 7, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.506145, 3.14159, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6iyac"]
+resource_name = "move_camera_high"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Player/Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 3.5, -5.5), Vector3(0, 7, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player/Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.244346, 3.14159, 0), Vector3(-0.506145, 3.14159, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fdnlq"]
+_data = {
+&"RESET": SubResource("Animation_d1ilt"),
+&"move_camera_high": SubResource("Animation_6iyac"),
+&"move_camera_low": SubResource("Animation_hptm8")
+}
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_8gbba")
@@ -26,12 +116,8 @@ floor_scene = ExtResource("11_d1ilt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Player"]
-transform = Transform3D(-1, -4.23834e-08, 7.64617e-08, 0, 0.87462, 0.48481, -8.74228e-08, 0.48481, -0.87462, 0, 7, -8)
+transform = Transform3D(-1, 4.23834e-08, -7.64617e-08, 0, 0.87462, 0.48481, 8.74228e-08, 0.48481, -0.87462, 0, 7, -8)
 fov = 50.0
-
-[node name="Camera3D2" type="Camera3D" parent="Player"]
-transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 0, 73.5, 0)
-visible = false
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 5, 0)
@@ -73,6 +159,13 @@ offset_top = 46.0
 offset_right = 41.0
 offset_bottom = 69.0
 
+[node name="currentHealth" type="Label" parent="UI/gameplayUI"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 92.0
+offset_right = 42.0
+offset_bottom = 115.0
+
 [node name="HighestScore" type="Label" parent="UI/gameplayUI"]
 layout_mode = 0
 offset_left = 800.0
@@ -105,45 +198,57 @@ offset_bottom = 850.0
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/pauseMenu/CenterContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/pauseMenu/CenterContainer/VBoxContainer"]
+[node name="pauseLabel" type="Label" parent="UI/pauseMenu/CenterContainer/VBoxContainer"]
 layout_mode = 2
 text = "PAUSED"
+horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="UI/pauseMenu/CenterContainer/VBoxContainer"]
+[node name="menuButton" type="Button" parent="UI/pauseMenu/CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "HOME"
+text = "Main Menu"
 
-[node name="Button2" type="Button" parent="UI/pauseMenu/CenterContainer/VBoxContainer"]
+[node name="restartButton" type="Button" parent="UI/pauseMenu/CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "OPTIONS"
+text = "Restart"
 
-[node name="hodIndication" type="Control" parent="UI"]
+[node name="gameOver" type="CanvasLayer" parent="UI"]
 visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
-[node name="leftScreen" type="ColorRect" parent="UI/hodIndication"]
-layout_mode = 0
-offset_right = 300.0
-offset_bottom = 850.0
-color = Color(1, 0.00784314, 0, 0)
-
-[node name="middleScreen" type="ColorRect" parent="UI/hodIndication"]
-layout_mode = 0
-offset_left = 300.0
-offset_right = 600.0
-offset_bottom = 850.0
-color = Color(1, 0, 0, 0)
-
-[node name="rightScreen" type="ColorRect" parent="UI/hodIndication"]
-layout_mode = 0
-offset_left = 600.0
+[node name="ColorRect" type="ColorRect" parent="UI/gameOver"]
+offset_left = 1.0
 offset_right = 900.0
 offset_bottom = 850.0
-color = Color(1, 0, 0, 0)
+color = Color(1, 0.811765, 0.807843, 0.376471)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/gameOver"]
+offset_right = 900.0
+offset_bottom = 850.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/gameOver/CenterContainer"]
+layout_mode = 2
+
+[node name="gameOverLabel" type="Label" parent="UI/gameOver/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="menuButton" type="Button" parent="UI/gameOver/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="restartButton" type="Button" parent="UI/gameOver/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Restart"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fdnlq")
+}
 
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
 [connection signal="obstacle_collided" from="Player" to="." method="on_obstacle_collision"]
 [connection signal="timeout" from="Timers/Phase Timer" to="." method="_on_phase_timer_timeout"]
+[connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/menuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/restartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="UI/gameOver/CenterContainer/VBoxContainer/menuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="UI/gameOver/CenterContainer/VBoxContainer/restartButton" to="." method="_on_restart_button_pressed"]
