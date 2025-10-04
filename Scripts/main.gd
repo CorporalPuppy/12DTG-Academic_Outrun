@@ -112,12 +112,11 @@ func _process(delta: float) -> void:
 		$AnimationPlayer.play("move_camera_low")
 		finished_initial_transition = true
 
-	
 	# Update Current Run stats leaderboard
 	distance_travelled = $Player.global_position.z
-	$UI/gameplayUI/DistanceTravelled.text = "Score: " + str(round(distance_travelled))
-	$UI/gameplayUI/CoinsCollected.text = "Coins Collected: " + str(coins_collected)
-	$UI/gameplayUI/HighestScore.text = "Highest Score: " + str(Global.highest_score)
+	$UI/gameplayUI/distanceTravelled.text = "Score: " + str(round(distance_travelled))
+	$UI/gameplayUI/coinsCollected.text = "Coins Collected: " + str(coins_collected)
+	$UI/gameplayUI/highestScore.text = "Highest Score: " + str(Global.highest_score)
 	$UI/gameplayUI/currentHealth.text = "Health: " + str($Player.health)
 	
 	delete_old_obstacles()
