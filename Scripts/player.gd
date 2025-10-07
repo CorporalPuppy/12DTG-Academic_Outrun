@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 const JUMP_VELOCITY = 4.5
 
+@export var particleSystem: PackedScene
 var speed = 9 #defualt 9
 
 signal obstacle_collided
@@ -41,6 +42,7 @@ func _physics_process(delta: float) -> void:
 			position.x = Global.global_tile_positions[2]
 		else:
 			position.x = Global.global_tile_positions[1]
+		emit_particles(position, -1)
 		emit_signal('pressed_right', position.x)
 		
 	elif Input.is_action_just_pressed("ui_left") and position.x != Global.global_tile_positions[0]:
@@ -48,6 +50,7 @@ func _physics_process(delta: float) -> void:
 			position.x = Global.global_tile_positions[0]
 		else:
 			position.x = Global.global_tile_positions[1]
+		emit_particles(position, 1)
 		emit_signal('pressed_left', position.x)
 
 	#Code that moves the player forward
@@ -58,11 +61,11 @@ func _physics_process(delta: float) -> void:
 
 func slide():
 	can_slide = false
-	$Pivot/MeshInstance3D.scale.y = 0.5
+	$Pivot/player.scale.y = 0.5
 	$CollisionShape3D.scale.y = 0.5
 	$Area3D/CollisionShape3D.scale.y = 0.5
 	await get_tree().create_timer(1).timeout
-	$Pivot/MeshInstance3D.scale.y = 1
+	$Pivot/player.scale.y = 1
 	$CollisionShape3D.scale.y = 1
 	$Area3D/CollisionShape3D.scale.y = 1
 	can_slide = true
@@ -77,6 +80,7 @@ func dragonBallCollected():
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.get_parent().is_in_group("Obstacles"):
+		area.get_parent().queue_free()
 		obstacle_collided.emit()
 
 	elif area.name == "coin_hitbox" and area.get_parent().is_in_group("Collectibles"):
@@ -95,3 +99,14 @@ func _on_health_regeneration_timeout() -> void:
 		if child is AnimationPlayer:
 			child.play("move_camera_low")
 	get_parent().target_following_distance = 4.0
+
+
+func emit_particles(position, direction):
+	var new_particles = particleSystem.instantiate()
+	var particle_node = new_particles.get_child(0)
+	add_child(new_particles)
+	new_particles.global_position = position
+	new_particles.global_position.y = 0
+	particle_node.process_material.direction = Vector3(-direction, 0, 0)
+	particle_node.speed_scale = speed / 4
+	particle_node.emitting = true

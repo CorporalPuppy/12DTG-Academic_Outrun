@@ -12,7 +12,12 @@ extends Node3D
 @export var teacher_scene: PackedScene
 # Enviroment
 @export var floor_scene: PackedScene
-@export var wall_scene: PackedScene
+@export var window_wall_scene: PackedScene
+@export var plain_wall_scene: PackedScene
+@export var classroom_scene: PackedScene
+# camera works
+@export var camera_displacement: float = 8.0
+@export var camera_height: float = 7
 
 # Enviroment Assignments
 var tiles_to_load = [-2, 0, 2]  # x positions of tiles that should be generated (not neccesailry complete)
@@ -23,40 +28,51 @@ var coins_collected = 0
 var distance_travelled = 0
 
 # following distance variables
-var enemy_following_distance = 1.4  # distance of player from chaser - 1.4 (Close), 4 (Not Seen)
-var target_following_distance = 1.4
-var finished_initial_transition = false
+var enemy_following_distance = 1.4  # the current distance of player from chaser - 1.4 (Close), 4 (Not Seen)
+var target_following_distance = 1.4  # the target following distance
+var finished_initial_transition = false  # initial up view condition
 
 # object instancing variables
 var last_player_pos = Vector3.ZERO
 var spawn_distance_condition = 5
 var spawn_distance = 30  # distance from the player the obstacles are spawned
+var enviroments: Dictionary  # dictionary of enviroments
+var current_enviroment = 3  # 0 -> corridors, 1 -> both windows, 2 -> window & plain, 3-> window & classroom
 
-var time_elapsed = 0
+# camera works
+var camera_x_position: float = 0.0  # current camera x position
+var target_x_position: float = 0.0  # the intended and required x position of camera
 
+# misc
 var is_paused = false
-
-@export var camera_displacement: float = 8.0
-@export var camera_height: float = 7
-var camera_x_position: float = 0.0
-var target_x_position: float = 0.0
+var time_elapsed = 0
 
 
 func _ready() -> void:
+	# assign enviroments
+	enviroments = {"corridor": [plain_wall_scene, plain_wall_scene],
+					"building": [window_wall_scene, window_wall_scene],
+					"window&plain": [plain_wall_scene, window_wall_scene],
+					"window&open": [null, window_wall_scene]}
+
 	# load initial tiles
 	for i in range(len(tiles_to_load)):
 		generate_terrain(0, tiles_to_load[i])
 	
+	# signals
 	Global.disable_current_lane.connect(on_hod_ability_released)
 	
+	# phase controls
 	if Global.current_phase > 1:
 		for i in range(Global.current_phase - 1):
 			increase_difficulty()
 	else:
 		Global.current_phase = 1  # sets the current phase to 1
 	
+	# UI initial setups
 	$UI/gameplayUI.visible = true
 	$UI/pauseMenu.visible = false
+	
 	instance_enemy(teacher_scene)  #instance the enemy
 
 
@@ -71,13 +87,10 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("pressed_escape"):
 		$UI/pauseMenu.visible = !$UI/pauseMenu.visible
 		is_paused = !is_paused
-
 	if is_paused:
 		$Player.process_mode = Node.PROCESS_MODE_DISABLED
-		Engine.time_scale = 0
 	else:
 		$Player.process_mode = Node.PROCESS_MODE_INHERIT
-		Engine.time_scale = 1
 
 	# Handle player death by fall
 	if $Player.global_position.y < -10:
@@ -96,7 +109,7 @@ func _process(delta: float) -> void:
 	if abs(current_pos.z - last_player_pos.z) > spawn_distance_condition:
 		instance_entities()
 		last_player_pos = current_pos
-		
+	
 	# update internal clock
 	if not is_paused:
 		time_elapsed += delta
@@ -125,7 +138,10 @@ func _process(delta: float) -> void:
 
 
 func update_enemy_following_distance(delta):
-	var transition_speed
+	"""
+	This function 'interpolates' (slowly inches towards the set value) towards the set following distance
+	"""
+	var transition_speed  # speed at which the animation will be playing at
 	if target_following_distance < enemy_following_distance:
 		transition_speed = 20
 	else:
@@ -134,13 +150,16 @@ func update_enemy_following_distance(delta):
 
 
 func check_loaded_terrains():
+	"""
+	This function generates the terrain depending on the distance relative to the player
+	This also deletes previous terrain in order to save memory
+	"""
 	var player_pos = get_node("Player").global_position
 	var load_distance = 100
 	var unload_distance = 10
-
+	# max and min z.position values of the tiles on hand
 	var max_num = tiles.max()
 	var min_num = tiles.min()
-
 	# generate tiles
 	if player_pos.z > max_num - load_distance:
 		for i in range(len(tiles_to_load)):
@@ -159,6 +178,10 @@ func check_loaded_terrains():
 
 
 func generate_terrain(z_position, x_position):
+	"""
+	Generates all the terrain required for an amount (5 meters)
+	"""
+	# generate tiles
 	var generated_tile = floor_scene.instantiate()
 	if x_position < 0:
 		$Enviroment/tileFloors/leftLane.add_child(generated_tile)
@@ -168,14 +191,24 @@ func generate_terrain(z_position, x_position):
 		$Enviroment/tileFloors/middleLane.add_child(generated_tile)
 	generated_tile.global_position.x = x_position
 	generated_tile.global_position.z = z_position
-	tiles.append(generated_tile.global_position.z)
-	
-	var generated_wall = wall_scene.instantiate()
-	$Enviroment/walls.add_child(generated_wall)
-	generated_wall.global_position.z = z_position
+	tiles.append(generated_tile.global_position.z)  # update local list
+
+	# generate walls
+	var wall_pos = [2.85, -2.85]
+	var env_keys = enviroments.keys()
+	var gen_instruct = enviroments[env_keys[current_enviroment]]
+	for i in range(len(gen_instruct)):
+		if gen_instruct[i]:
+			var generate_wall = gen_instruct[i].instantiate()
+			$Enviroment/walls.add_child(generate_wall)
+			generate_wall.global_position.x = wall_pos[i]
+			generate_wall.global_position.z = z_position
 
 
 func delete_old_obstacles():
+	"""
+	Deletes past obstacles to save performance and memory relative to the player's position
+	"""
 	var unload_distance = 5
 	for obstacle in $Obstacles.get_children():
 		if obstacle.global_position.z < $Player.global_position.z - unload_distance:
@@ -232,17 +265,18 @@ func on_hod_ability_released():
 
 
 func increase_difficulty():
+	"""
+	function that icnreases difficulty by one degree
+	"""
 	# increasing by 50%
-	$Player.speed += 4
+	#$Player.speed += 10  # defaults to 4
+	$Player.speed += $Player.speed / 2
 
 
 func on_obstacle_collision() -> void:
-	# clear immediate area around the player
-	for obstacle in $Obstacles.get_children():
-		obstacle.queue_free()
-	for collectible in $Collectibles.get_children():
-		collectible.queue_free()
-	
+	"""
+	Handles what happens on a collision with an obstacle
+	"""
 	$Player.health -= 1
 	if $Player.health > 0:  # runs if user has more health
 		target_following_distance = 1.4
@@ -251,17 +285,25 @@ func on_obstacle_collision() -> void:
 		# update highest score
 		if distance_travelled > Global.highest_score:
 			Global.highest_score = distance_travelled
-	
+		$GPUParticles3D.global_position = $Player.global_position
+		$GPUParticles3D.emitting = true
+		
 		$UI/gameOver.visible = !$UI/gameOver.visible
 		is_paused = true
 
 
 func _on_player_coin_collected() -> void:
+	"""
+	connceted to the player's collider
+	"""
 	coins_collected += 1
 
 
 func instance_enemy(cur_enemy):
-	var initial_height_spawn = 10
+	"""
+	Spawns the set enemy in the parameter
+	"""
+	var initial_height_spawn = 3
 	var enemy = cur_enemy.instantiate()
 	var player_pos = $Player.global_position
 
@@ -269,47 +311,71 @@ func instance_enemy(cur_enemy):
 	enemy.global_position = Vector3(player_pos.x , initial_height_spawn, (player_pos.z - enemy_following_distance))
 
 
+func instance_preloaded_entites():
+	var meshes = [box_scene, desk_scene, student_scene, coin_scene]
+	var prefab1_meshes = [0, 0, null]
+	var prefab2_meshes = [null, 0, 0]
+	
+	var current_prefab = prefab2_meshes
+	var tile_pos = tiles_to_load.duplicate(true)
+	tile_pos.reverse()
+
+	for i in range(len(current_prefab)):
+		if current_prefab[i] == null:
+			pass
+		else:
+			var new_mesh = meshes[current_prefab[i]].instantiate()
+			$Obstacles.add_child(new_mesh)
+			new_mesh.global_position = Vector3(tile_pos[i], 0.8, $Player.global_position.z + spawn_distance)
+
+
 func instance_entities():
 	"""
 	This function instaces entities into the scene
 	"""
 	var rng = RandomNumberGenerator.new()
-	# create chances for every instances
-	var coin_chances = rng.randi_range(1, 3)
-	var dragon_ball_chances = rng.randi_range(1, 20)
-	var obstacle_chances = rng.randi_range(1, 1)
-
-	var standard_height_position = 0.8
-	var max_row_capacity = len(tiles_to_load)
 	
-	# Spawn based on chances
-	var local_entities = []
-	if obstacle_chances == 1 and len(local_entities) < max_row_capacity:
-		var desk_chances = rng.randi_range(1, 2)
-		if desk_chances == 1:
-			var new_desk = desk_scene.instantiate()
-			$Obstacles.add_child(new_desk)
-			local_entities.append(new_desk)
-		else:
-			var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
-			$Obstacles.add_child(new_obstacle)
-			local_entities.append(new_obstacle)
+	var chance = rng.randi_range(1, 2)
+	if chance == 1:
+		instance_preloaded_entites()
+	else:
+			
+		# create chances for every instances
+		var coin_chances = rng.randi_range(1, 3)
+		var dragon_ball_chances = rng.randi_range(1, 20)
+		var obstacle_chances = rng.randi_range(1, 1)
 
-	if coin_chances == 1 and len(local_entities) < max_row_capacity:
-		var new_coin = coin_scene.instantiate()
-		$Collectibles.add_child(new_coin)
-		local_entities.append(new_coin)
+		var standard_height_position = 0.8
+		var max_row_capacity = len(tiles_to_load)
+		
+		# Spawn based on chances
+		var local_entities = []
+		if obstacle_chances == 1 and len(local_entities) < max_row_capacity:
+			var desk_chances = rng.randi_range(1, 2)
+			if desk_chances == 1:
+				var new_desk = desk_scene.instantiate()
+				$Obstacles.add_child(new_desk)
+				local_entities.append(new_desk)
+			else:
+				var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
+				$Obstacles.add_child(new_obstacle)
+				local_entities.append(new_obstacle)
 
-	if dragon_ball_chances == 1 and len(local_entities) < max_row_capacity:
-			var new_dragon_ball = dragon_ball_scene.instantiate()
-			$Collectibles.add_child(new_dragon_ball)
-			local_entities.append(new_dragon_ball)
+		if coin_chances == 1 and len(local_entities) < max_row_capacity:
+			var new_coin = coin_scene.instantiate()
+			$Collectibles.add_child(new_coin)
+			local_entities.append(new_coin)
 
-	# Set lanes to each available lane
-	var available_lanes = tiles_to_load.duplicate(true)
-	available_lanes.shuffle()
-	for i in range(len(local_entities)):
-		local_entities[i].global_position = Vector3(available_lanes[i], standard_height_position, $Player.global_position.z + spawn_distance)
+		if dragon_ball_chances == 1 and len(local_entities) < max_row_capacity:
+				var new_dragon_ball = dragon_ball_scene.instantiate()
+				$Collectibles.add_child(new_dragon_ball)
+				local_entities.append(new_dragon_ball)
+
+		# Set lanes to each available lane
+		var available_lanes = tiles_to_load.duplicate(true)
+		available_lanes.shuffle()
+		for i in range(len(local_entities)):
+			local_entities[i].global_position = Vector3(available_lanes[i], standard_height_position, $Player.global_position.z + spawn_distance)
 
 
 func _on_phase_timer_timeout() -> void:
