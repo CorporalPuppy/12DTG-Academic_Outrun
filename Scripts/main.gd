@@ -14,7 +14,6 @@ extends Node3D
 @export var floor_scene: PackedScene
 @export var window_wall_scene: PackedScene
 @export var plain_wall_scene: PackedScene
-@export var classroom_scene: PackedScene
 # camera works
 @export var camera_displacement: float = 8.0
 @export var camera_height: float = 7

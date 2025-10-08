@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://b35a4hduwhm0t"]
+[gd_scene load_steps=23 format=3 uid="uid://b35a4hduwhm0t"]
 
 [ext_resource type="Script" uid="uid://btmogmf7bawlv" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b2tb5kvw1hsgx" path="res://Scenes/player.tscn" id="1_bo1nx"]
@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://1qjm2ft25gc7" path="res://Assets/Blender Files/walls.blend" id="10_6iyac"]
 [ext_resource type="PackedScene" uid="uid://dyqys4p4t3qac" path="res://Assets/Blender Files/plain_wall.blend" id="11_6iyac"]
 [ext_resource type="PackedScene" uid="uid://dbk58bfy231qs" path="res://Scenes/Enviroment/carpetTile.tscn" id="11_d1ilt"]
-[ext_resource type="PackedScene" uid="uid://rvdga43s0u8j" path="res://Assets/Blender Files/classroom.blend" id="12_fdnlq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hptm8"]
 
@@ -175,7 +174,6 @@ teacher_scene = ExtResource("6_6bp64")
 floor_scene = ExtResource("11_d1ilt")
 window_wall_scene = ExtResource("10_6iyac")
 plain_wall_scene = ExtResource("11_6iyac")
-classroom_scene = ExtResource("12_fdnlq")
 
 [node name="Player" parent="." instance=ExtResource("1_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
