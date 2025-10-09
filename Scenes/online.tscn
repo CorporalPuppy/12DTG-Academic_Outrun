@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=3 uid="uid://dndwch4sqph18"]
 
-[ext_resource type="Texture2D" uid="uid://dybyladllbwf7" path="res://Assets/Icons/title.png" id="1"]
-[ext_resource type="Texture2D" uid="uid://xxitw8t3qjg6" path="res://Assets/Icons/label_continue.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://dbgpt58oe6t7v" path="res://Assets/Icons/label_new_game.png" id="3"]
-[ext_resource type="Texture2D" uid="uid://do2rclcau8ows" path="res://Assets/Icons/label_options.png" id="4"]
-[ext_resource type="Texture2D" uid="uid://3423pu88rctb" path="res://Assets/Icons/version.png" id="5"]
-[ext_resource type="Texture2D" uid="uid://l0aq2u8xmh2u" path="res://Assets/Icons/characters.png" id="6"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/title.png" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/label_continue.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/label_new_game.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/label_options.png" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/version.png" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/Icons/characters.png" id="6"]
 
 [node name="MainMenu" type="MarginContainer"]
 offset_right = 1074.0

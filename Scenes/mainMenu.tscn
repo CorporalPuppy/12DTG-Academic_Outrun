@@ -1,15 +1,21 @@
-[gd_scene load_steps=5 format=3 uid="uid://ccpyblbwj5ql5"]
+[gd_scene load_steps=8 format=3 uid="uid://ccpyblbwj5ql5"]
 
+[ext_resource type="Script" uid="uid://cnteuajpx53yj" path="res://Scripts/main_menu.gd" id="1_3uny1"]
 [ext_resource type="Texture2D" uid="uid://cu1qge14ic1tm" path="res://Assets/UI/play_button.png" id="1_b7htb"]
+[ext_resource type="FontFile" uid="uid://dxpyb2c2f2q42" path="res://Assets/Fonts/Xolonium-Regular.ttf" id="2_v10og"]
 [ext_resource type="Texture2D" uid="uid://c1c3htyfwjhaw" path="res://Assets/UI/options_button.png" id="2_yl13b"]
 [ext_resource type="Texture2D" uid="uid://bbiawfmpl2q3j" path="res://Assets/UI/quit_button.png" id="3_3uny1"]
-[ext_resource type="Texture2D" uid="uid://di2qkbqnugx0s" path="res://Assets/UI/side_cover.png" id="4_yl13b"]
+[ext_resource type="Texture2D" uid="uid://ss3cxidi1hnb" path="res://Assets/UI/among us char.png" id="6_v10og"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v10og"]
+content_margin_left = 40.0
 
 [node name="mainMenu" type="Node3D"]
+script = ExtResource("1_3uny1")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
-offset_right = 1414.0
-offset_bottom = 1200.0
+offset_right = 900.0
+offset_bottom = 850.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
@@ -17,32 +23,101 @@ alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2
+alignment = 1
 
-[node name="logo" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/margin_left = 30
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("2_v10og")
+theme_override_font_sizes/font_size = 100
+text = "Academic
+Outrun"
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/separation = 20
 
-[node name="play" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
+[node name="play" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
-icon = ExtResource("1_b7htb")
+size_flags_horizontal = 4
+texture = ExtResource("1_b7htb")
+stretch_mode = 2
 
-[node name="options" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
+[node name="options" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
-icon = ExtResource("2_yl13b")
+size_flags_horizontal = 4
+texture = ExtResource("2_yl13b")
+stretch_mode = 2
 
-[node name="quit" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
+[node name="quit" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
 layout_mode = 2
-icon = ExtResource("3_3uny1")
+size_flags_horizontal = 4
+texture = ExtResource("3_3uny1")
+stretch_mode = 2
 
 [node name="credits" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_spacing = -3
+theme_override_fonts/font = ExtResource("2_v10og")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_v10og")
+text = "ver 1.01
+A 12DTG Project"
+
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer/HBoxContainer"]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/CenterContainer"]
+[node name="logo" type="TextureRect" parent="MarginContainer/HBoxContainer/CenterContainer"]
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
-texture = ExtResource("4_yl13b")
-stretch_mode = 3
+texture = ExtResource("6_v10og")
+expand_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -11.5
+offset_right = 37.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Volume"
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/play" to="." method="_on_play_gui_input"]
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/options" to="." method="_on_options_gui_input"]
+[connection signal="gui_input" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/quit" to="." method="_on_quit_gui_input"]

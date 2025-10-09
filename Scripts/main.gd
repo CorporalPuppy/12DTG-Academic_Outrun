@@ -34,7 +34,7 @@ var finished_initial_transition = false  # initial up view condition
 # object instancing variables
 var last_player_pos = Vector3.ZERO
 var spawn_distance_condition = 5
-var spawn_distance = 30  # distance from the player the obstacles are spawned
+var spawn_distance = 30  # distance from the player the obstacles are spawned, 30 -> default
 var enviroments: Dictionary  # dictionary of enviroments
 var current_enviroment = 3  # 0 -> corridors, 1 -> both windows, 2 -> window & plain, 3-> window & classroom
 
@@ -45,6 +45,11 @@ var target_x_position: float = 0.0  # the intended and required x position of ca
 # misc
 var is_paused = false
 var time_elapsed = 0
+
+# audio
+var music_volume = -80.0
+var target_music_volume = 0.0
+var pause_music = false
 
 
 func _ready() -> void:
@@ -61,21 +66,35 @@ func _ready() -> void:
 	# signals
 	Global.disable_current_lane.connect(on_hod_ability_released)
 	
-	# phase controls
+	# overrided phase controls
 	if Global.current_phase > 1:
 		for i in range(Global.current_phase - 1):
 			increase_difficulty()
 	else:
 		Global.current_phase = 1  # sets the current phase to 1
-	
+
 	# UI initial setups
 	$UI/gameplayUI.visible = true
 	$UI/pauseMenu.visible = false
-	
+	$UI/gameOver.visible = false
+
 	instance_enemy(teacher_scene)  #instance the enemy
 
 
 func _process(delta: float) -> void:
+	# handle audio volume
+	$AudioStreamPlayer.volume_db = music_volume
+	music_volume = lerp(music_volume, target_music_volume, 1*delta)
+	if pause_music:
+		target_music_volume = -80.0
+	else:
+		target_music_volume = 0.0
+	
+	if target_music_volume < -50 and pause_music:
+		$AudioStreamPlayer.stream_paused = true
+	else:
+		$AudioStreamPlayer.stream_paused = false
+
 	# handle camera positions
 	camera_x_position = lerp(camera_x_position, target_x_position, 5*delta)
 	$Camera3D.position.z = $Player.global_position.z - camera_displacement
@@ -87,9 +106,13 @@ func _process(delta: float) -> void:
 		$UI/pauseMenu.visible = !$UI/pauseMenu.visible
 		is_paused = !is_paused
 	if is_paused:
+		pause_music = true
 		$Player.process_mode = Node.PROCESS_MODE_DISABLED
+		$"Timers/Phase Timer".paused = true
 	else:
+		pause_music = false
 		$Player.process_mode = Node.PROCESS_MODE_INHERIT
+		$"Timers/Phase Timer".paused = false
 
 	# Handle player death by fall
 	if $Player.global_position.y < -10:
@@ -269,7 +292,9 @@ func increase_difficulty():
 	"""
 	# increasing by 50%
 	#$Player.speed += 10  # defaults to 4
-	$Player.speed += $Player.speed / 2
+	# 42 max speed for avg. ppl
+	# 7 phases
+	$Player.target_speed += 11.0
 
 
 func on_obstacle_collision() -> void:
@@ -334,47 +359,42 @@ func instance_entities():
 	"""
 	var rng = RandomNumberGenerator.new()
 	
-	var chance = rng.randi_range(1, 2)
-	if chance == 1:
-		instance_preloaded_entites()
-	else:
-			
-		# create chances for every instances
-		var coin_chances = rng.randi_range(1, 3)
-		var dragon_ball_chances = rng.randi_range(1, 20)
-		var obstacle_chances = rng.randi_range(1, 1)
+	# create chances for every instances
+	var coin_chances = rng.randi_range(1, 3)
+	var dragon_ball_chances = rng.randi_range(1, 20)
+	var obstacle_chances = rng.randi_range(1, 1)
 
-		var standard_height_position = 0.8
-		var max_row_capacity = len(tiles_to_load)
-		
-		# Spawn based on chances
-		var local_entities = []
-		if obstacle_chances == 1 and len(local_entities) < max_row_capacity:
-			var desk_chances = rng.randi_range(1, 2)
-			if desk_chances == 1:
-				var new_desk = desk_scene.instantiate()
-				$Obstacles.add_child(new_desk)
-				local_entities.append(new_desk)
-			else:
-				var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
-				$Obstacles.add_child(new_obstacle)
-				local_entities.append(new_obstacle)
+	var standard_height_position = 0.8
+	var max_row_capacity = len(tiles_to_load)
+	
+	# Spawn based on chances
+	var local_entities = []
+	if obstacle_chances == 1 and len(local_entities) < max_row_capacity:
+		var desk_chances = rng.randi_range(1, 2)
+		if desk_chances == 1:
+			var new_desk = desk_scene.instantiate()
+			$Obstacles.add_child(new_desk)
+			local_entities.append(new_desk)
+		else:
+			var new_obstacle = [student_scene, box_scene].pick_random().instantiate()
+			$Obstacles.add_child(new_obstacle)
+			local_entities.append(new_obstacle)
 
-		if coin_chances == 1 and len(local_entities) < max_row_capacity:
-			var new_coin = coin_scene.instantiate()
-			$Collectibles.add_child(new_coin)
-			local_entities.append(new_coin)
+	if coin_chances == 1 and len(local_entities) < max_row_capacity:
+		var new_coin = coin_scene.instantiate()
+		$Collectibles.add_child(new_coin)
+		local_entities.append(new_coin)
 
-		if dragon_ball_chances == 1 and len(local_entities) < max_row_capacity:
-				var new_dragon_ball = dragon_ball_scene.instantiate()
-				$Collectibles.add_child(new_dragon_ball)
-				local_entities.append(new_dragon_ball)
+	if dragon_ball_chances == 1 and len(local_entities) < max_row_capacity:
+			var new_dragon_ball = dragon_ball_scene.instantiate()
+			$Collectibles.add_child(new_dragon_ball)
+			local_entities.append(new_dragon_ball)
 
-		# Set lanes to each available lane
-		var available_lanes = tiles_to_load.duplicate(true)
-		available_lanes.shuffle()
-		for i in range(len(local_entities)):
-			local_entities[i].global_position = Vector3(available_lanes[i], standard_height_position, $Player.global_position.z + spawn_distance)
+	# Set lanes to each available lane
+	var available_lanes = tiles_to_load.duplicate(true)
+	available_lanes.shuffle()
+	for i in range(len(local_entities)):
+		local_entities[i].global_position = Vector3(available_lanes[i], standard_height_position, $Player.global_position.z + spawn_distance)
 
 
 func _on_phase_timer_timeout() -> void:
@@ -396,3 +416,9 @@ func _on_player_pressed_left(new_position: float) -> void:
 
 func _on_player_pressed_right(new_position: float) -> void:
 	target_x_position = new_position
+
+
+func _on_button_pressed() -> void:
+	$UI/gameplayUI.visible = true
+	$UI/pauseMenu.visible = false
+	is_paused = false

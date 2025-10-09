@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xxitw8t3qjg6"
-path="res://.godot/imported/label_continue.png-4555969e25f4cc01eae08cdb82bd0df1.ctex"
+uid="uid://ss3cxidi1hnb"
+path="res://.godot/imported/among us char.png-d2e29f485bcb3181124fe4d7f9f739d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Icons/label_continue.png"
-dest_files=["res://.godot/imported/label_continue.png-4555969e25f4cc01eae08cdb82bd0df1.ctex"]
+source_file="res://Assets/UI/among us char.png"
+dest_files=["res://.godot/imported/among us char.png-d2e29f485bcb3181124fe4d7f9f739d0.ctex"]
 
 [params]
 

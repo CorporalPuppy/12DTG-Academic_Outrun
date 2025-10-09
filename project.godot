@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Academic Outrun"
-run/main_scene="uid://b35a4hduwhm0t"
+run/main_scene="uid://ccpyblbwj5ql5"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 

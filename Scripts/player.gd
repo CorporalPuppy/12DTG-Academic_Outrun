@@ -3,7 +3,9 @@ extends CharacterBody3D
 const JUMP_VELOCITY = 4.5
 
 @export var particleSystem: PackedScene
-var speed = 9 #defualt 9
+
+var speed = 9.0 #defualt 9
+var target_speed = 9.0
 
 signal obstacle_collided
 signal coin_collected
@@ -19,6 +21,8 @@ var health = 1  # contains the health
 
 
 func _physics_process(delta: float) -> void:
+	# handle speed updates
+	speed = lerp(speed, target_speed, 1*delta)
 
 	# handle health regeneration
 	if health < max_health and health != 0 and is_regenerating == false:
@@ -81,7 +85,7 @@ func dragonBallCollected():
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.get_parent().is_in_group("Obstacles"):
 		area.get_parent().queue_free()
-		obstacle_collided.emit()
+		obstacle_collided.emit()       
 
 	elif area.name == "coin_hitbox" and area.get_parent().is_in_group("Collectibles"):
 		coin_collected.emit()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do2rclcau8ows"
-path="res://.godot/imported/label_options.png-7bdecb141c45452a3159eed9f29d4489.ctex"
+uid="uid://dwkmyunik0nmn"
+path="res://.godot/imported/title_cover.png-f7641326fec546b6a4429db4d2548327.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Icons/label_options.png"
-dest_files=["res://.godot/imported/label_options.png-7bdecb141c45452a3159eed9f29d4489.ctex"]
+source_file="res://Assets/UI/title_cover.png"
+dest_files=["res://.godot/imported/title_cover.png-f7641326fec546b6a4429db4d2548327.ctex"]
 
 [params]
 
