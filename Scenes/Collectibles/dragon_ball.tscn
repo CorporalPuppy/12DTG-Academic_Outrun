@@ -1,11 +1,9 @@
 [gd_scene load_steps=4 format=3 uid="uid://cpxmev7qj8bw7"]
 
+[ext_resource type="PackedScene" uid="uid://bissk2un1o7yf" path="res://Assets/Blender Files/dragonBall.blend" id="1_s87j5"]
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_g1vuc"]
 radius = 0.4
-
-[sub_resource type="SphereMesh" id="SphereMesh_g1vuc"]
-radius = 0.4
-height = 0.8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_s87j5"]
 
@@ -14,9 +12,7 @@ height = 0.8
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_g1vuc")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("SphereMesh_g1vuc")
+[node name="dragonBall" parent="." instance=ExtResource("1_s87j5")]
 
 [node name="dragonBallHitbox" type="Area3D" parent="."]
 

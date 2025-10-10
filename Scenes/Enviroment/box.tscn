@@ -1,18 +1,24 @@
-[gd_scene load_steps=4 format=3 uid="uid://c6itoqfdabcg"]
+[gd_scene load_steps=5 format=3 uid="uid://c6itoqfdabcg"]
+
+[ext_resource type="PackedScene" uid="uid://cdombpomd5q8t" path="res://Assets/Blender Files/box.blend" id="1_kmg8v"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_dt1cv"]
 size = Vector3(0.9, 1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dt1cv"]
-size = Vector3(0.9, 1, 1)
+size = Vector3(1.1, 1.12, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kmg8v"]
-size = Vector3(0.9, 1, 1.1)
+size = Vector3(1.07, 1.11, 1.1)
 
 [node name="box" type="StaticBody3D" groups=["Obstacles"]]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
 mesh = SubResource("BoxMesh_dt1cv")
+
+[node name="box" parent="." instance=ExtResource("1_kmg8v")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.44, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_dt1cv")

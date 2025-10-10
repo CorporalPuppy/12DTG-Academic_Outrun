@@ -73,10 +73,7 @@ func _ready() -> void:
 	# load initial tiles
 	for i in range(len(tiles_to_load)):
 		generate_terrain(0, tiles_to_load[i])
-	
-	# signals
-	Global.disable_current_lane.connect(on_hod_ability_released)
-	
+
 	# overrided phase controls
 	if Global.current_phase > 1:
 		for i in range(Global.current_phase - 1):
@@ -199,7 +196,7 @@ func check_loaded_terrains():
 	var load_distance = 100
 	var unload_distance = 10
 	# max and min z.position values of the tiles on hand
-	var max_num = tiles.max()
+	var max_num = tiles.max()  # furthest tile
 	var min_num = tiles.min()
 	# check if I should stop
 	if max_num > 10000:
@@ -259,55 +256,6 @@ func delete_old_obstacles():
 			obstacle.queue_free()
 
 
-func toggle_tile_collider(tile):
-	if tile:
-		for mesh in tile.get_children():
-			if mesh is MeshInstance3D:
-				if mesh.disabled:
-					mesh.disabled = false
-				else:
-					mesh.disabled = true
-
-
-func indicate_hod_ability(x_value_tiles):
-	#if x_value_tiles > 0:  # on the left
-		#for tile in $Enviroment/leftLane.get_children():
-			#if tile:
-				#if tile.global_position.z < $Player.global_position.z and tile.global_position.z :
-					#if tile:
-						#tile.flicker(1)
-						#await get_tree().create_timer(0.5).timeout
-	#elif x_value_tiles < 0:
-		#for tile in $Enviroment/rightLane.get_children():
-			#if tile:
-				#tile.flicker(1)
-				#await get_tree().create_timer(0.5).timeout
-	#else:
-		#for tile in $Enviroment/middleLane.get_children():
-			#if tile:
-				#tile.flicker(1)
-				#await get_tree().create_timer(0.5).timeout
-	
-	Global.finished_hod_ability.emit()
-
-
-func on_hod_ability_released():
-	var show_red_color = Color(255,0,0,255)
-	var hide_red_color = Color(255,0,0,0)
-	# find enemy node under main tree
-	for child in get_children():
-		if child.is_in_group("Enemies"):
-			if child.global_position.x < 0:  # on the left
-				$UI/hodIndication/leftScreen.color = show_red_color
-				indicate_hod_ability(Global.global_tile_positions[0])
-			elif child.global_position.x > 0:  # on the right
-				$UI/hodIndication/rightScreen.color = show_red_color
-				indicate_hod_ability(Global.global_tile_positions[2])
-			else:  # at the middle
-				$UI/hodIndication/middleScreen.color = show_red_color
-				indicate_hod_ability(Global.global_tile_positions[1])
-
-
 func increase_difficulty():
 	"""
 	function that icnreases difficulty by one degree
@@ -321,7 +269,7 @@ func increase_difficulty():
 	print(time_elapsed)
 	current_enviroment += 1
 	Global.current_phase += 1
-	$Player.target_speed += 20.0   # default 5
+	$Player.target_speed += 5.0   # default 5
 
 
 func on_obstacle_collision() -> void:

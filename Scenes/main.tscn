@@ -277,15 +277,6 @@ offset_right = 872.0
 offset_bottom = 40.0
 text = "highgest score"
 
-[node name="instructions" type="Label" parent="UI/gameplayUI"]
-layout_mode = 0
-offset_left = 691.0
-offset_top = 172.0
-offset_right = 1017.0
-offset_bottom = 221.0
-text = "press 1, 2, 3, 4, 5,
-for increase in difficulty!!"
-
 [node name="pauseMenu" type="CanvasLayer" parent="UI"]
 visible = false
 
