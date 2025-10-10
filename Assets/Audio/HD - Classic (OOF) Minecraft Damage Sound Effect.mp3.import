@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dll1pcekfj32u"
+path="res://.godot/imported/HD - Classic (OOF) Minecraft Damage Sound Effect.mp3-1b134c874e696b3c82317bd722717808.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/HD - Classic (OOF) Minecraft Damage Sound Effect.mp3"
+dest_files=["res://.godot/imported/HD - Classic (OOF) Minecraft Damage Sound Effect.mp3-1b134c874e696b3c82317bd722717808.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

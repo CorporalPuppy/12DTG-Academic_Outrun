@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://nw08huv183ru"]
+
+[ext_resource type="PackedScene" uid="uid://baacifkfxfm74" path="res://Assets/Blender Files/hallPass.blend" id="1_tgmeq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_odyo1"]
+size = Vector3(0.1, 1, 0.5)
+
+[node name="hallPass" type="Node3D" groups=["Collectibles"]]
+
+[node name="hallPassMesh" parent="." instance=ExtResource("1_tgmeq")]
+
+[node name="hallPassHitbox" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hallPassHitbox"]
+shape = SubResource("BoxShape3D_odyo1")

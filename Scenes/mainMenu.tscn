@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://ccpyblbwj5ql5"]
+[gd_scene load_steps=10 format=3 uid="uid://ccpyblbwj5ql5"]
 
 [ext_resource type="Script" uid="uid://cnteuajpx53yj" path="res://Scripts/main_menu.gd" id="1_3uny1"]
 [ext_resource type="Texture2D" uid="uid://cu1qge14ic1tm" path="res://Assets/UI/play_button.png" id="1_b7htb"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://c1c3htyfwjhaw" path="res://Assets/UI/options_button.png" id="2_yl13b"]
 [ext_resource type="Texture2D" uid="uid://bbiawfmpl2q3j" path="res://Assets/UI/quit_button.png" id="3_3uny1"]
 [ext_resource type="Texture2D" uid="uid://ss3cxidi1hnb" path="res://Assets/UI/among us char.png" id="6_v10og"]
+[ext_resource type="AudioStream" uid="uid://cbxsgpune3avr" path="res://Assets/Audio/Button Hovering.mp3" id="7_snj4n"]
+[ext_resource type="AudioStream" uid="uid://d2f4gdqfylww2" path="res://Assets/Audio/Button Pressed.mp3" id="8_wofhc"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v10og"]
 content_margin_left = 40.0
@@ -118,6 +120,20 @@ text = "Volume"
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 
+[node name="AudioPlayers" type="Node" parent="."]
+
+[node name="buttonHovering" type="AudioStreamPlayer" parent="AudioPlayers"]
+stream = ExtResource("7_snj4n")
+
+[node name="buttonPressed" type="AudioStreamPlayer" parent="AudioPlayers"]
+stream = ExtResource("8_wofhc")
+
 [connection signal="gui_input" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/play" to="." method="_on_play_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/play" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/play" to="." method="on_mouse_entered_and_exited"]
 [connection signal="gui_input" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/options" to="." method="_on_options_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/options" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/options" to="." method="on_mouse_entered_and_exited"]
 [connection signal="gui_input" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/quit" to="." method="_on_quit_gui_input"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/quit" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/VBoxContainer/VBoxContainer/quit" to="." method="on_mouse_entered_and_exited"]

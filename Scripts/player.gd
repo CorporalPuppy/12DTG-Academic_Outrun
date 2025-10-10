@@ -19,8 +19,31 @@ var is_regenerating = false
 var max_health = 2
 var health = 1  # contains the health
 
+var is_cheating = false
+
+
+func _ready() -> void:
+	$tutorialLabels/movement.visible = true
+	$tutorialLabels/goal.visible = false
+
 
 func _physics_process(delta: float) -> void:
+	# handle tutorial
+	for label in $tutorialLabels.get_children():
+		label.global_position.x = 0
+	if get_parent().time_elapsed > 8:
+		$tutorialLabels/movement.visible = false
+		$tutorialLabels/goal.visible = true
+	if get_parent().time_elapsed > 16:
+		$tutorialLabels/movement.visible = false
+		$tutorialLabels/goal.visible = false
+	if get_parent().coins_collected > 99:
+		$tutorialLabels/win.visible = true
+
+	# handle overrides
+	if Input.is_action_just_pressed("pressed_v"):
+		is_cheating = !is_cheating
+
 	# handle speed updates
 	speed = lerp(speed, target_speed, 1*delta)
 
@@ -84,8 +107,9 @@ func dragonBallCollected():
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.get_parent().is_in_group("Obstacles"):
-		area.get_parent().queue_free()
-		obstacle_collided.emit()       
+		if not is_cheating:
+			area.get_parent().queue_free()
+			obstacle_collided.emit()       
 
 	elif area.name == "coin_hitbox" and area.get_parent().is_in_group("Collectibles"):
 		coin_collected.emit()

@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://b2tb5kvw1hsgx"]
+[gd_scene load_steps=7 format=3 uid="uid://b2tb5kvw1hsgx"]
 
 [ext_resource type="Script" uid="uid://df5jlrrdry02o" path="res://Scripts/player.gd" id="1_v0iea"]
 [ext_resource type="PackedScene" uid="uid://45ky0t35a8o1" path="res://Scenes/particle_system.tscn" id="2_6t5aa"]
 [ext_resource type="PackedScene" uid="uid://ctt6vvcgbsr6x" path="res://Assets/Blender Files/player.blend" id="2_cvnsp"]
+[ext_resource type="FontFile" uid="uid://dxpyb2c2f2q42" path="res://Assets/Fonts/Xolonium-Regular.ttf" id="4_vgqql"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f60y1"]
 radius = 0.4
@@ -33,6 +34,32 @@ shape = SubResource("CapsuleShape3D_v0iea")
 [node name="healthRegeneration" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
+
+[node name="tutorialLabels" type="Node3D" parent="."]
+
+[node name="movement" type="Label3D" parent="tutorialLabels"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2, 5.21)
+visible = false
+text = "Press <a> or <LeftArrowKey> to move left.
+Press <d> or <RightArrowKey> to move right."
+font = ExtResource("4_vgqql")
+font_size = 45
+
+[node name="goal" type="Label3D" parent="tutorialLabels"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2, 5.21)
+visible = false
+text = "Collect 100 Coins before you reach the end
+to escape School."
+font = ExtResource("4_vgqql")
+font_size = 45
+
+[node name="win" type="Label3D" parent="tutorialLabels"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2, 5.21)
+visible = false
+text = "You collected 100 Coins.
+Press <Space> or <Enter> to escape!!"
+font = ExtResource("4_vgqql")
+font_size = 45
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="timeout" from="healthRegeneration" to="." method="_on_health_regeneration_timeout"]

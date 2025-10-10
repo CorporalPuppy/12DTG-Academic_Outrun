@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://b35a4hduwhm0t"]
+[gd_scene load_steps=34 format=3 uid="uid://b35a4hduwhm0t"]
 
 [ext_resource type="Script" uid="uid://btmogmf7bawlv" path="res://Scripts/main.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://b2tb5kvw1hsgx" path="res://Scenes/player.tscn" id="1_bo1nx"]
@@ -12,11 +12,17 @@
 [ext_resource type="PackedScene" uid="uid://1qjm2ft25gc7" path="res://Assets/Blender Files/walls.blend" id="10_6iyac"]
 [ext_resource type="PackedScene" uid="uid://dyqys4p4t3qac" path="res://Assets/Blender Files/plain_wall.blend" id="11_6iyac"]
 [ext_resource type="PackedScene" uid="uid://dbk58bfy231qs" path="res://Scenes/Enviroment/carpetTile.tscn" id="11_d1ilt"]
+[ext_resource type="Texture2D" uid="uid://bpidejpavba5v" path="res://Assets/UI/pause_logo.png" id="13_gt3je"]
 [ext_resource type="Texture2D" uid="uid://ciwl16xdobs1t" path="res://Assets/UI/home_logo.png" id="13_jkdf5"]
 [ext_resource type="FontFile" uid="uid://dxpyb2c2f2q42" path="res://Assets/Fonts/Xolonium-Regular.ttf" id="13_k12tt"]
 [ext_resource type="Texture2D" uid="uid://b1kv0w38bdjql" path="res://Assets/UI/restart_logo.png" id="14_wsu2k"]
 [ext_resource type="Texture2D" uid="uid://bleap231uqei8" path="res://Assets/UI/play_logo.png" id="15_wsu2k"]
 [ext_resource type="AudioStream" uid="uid://duy8at14amtsx" path="res://Assets/Audio/'Defense Matrix' by Vyra   Retro Music (No Copyright).mp3" id="17_h1bgf"]
+[ext_resource type="AudioStream" uid="uid://dll1pcekfj32u" path="res://Assets/Audio/HD - Classic (OOF) Minecraft Damage Sound Effect.mp3" id="18_b3802"]
+[ext_resource type="AudioStream" uid="uid://d0nry86kr7y00" path="res://Assets/Audio/Roblox Death Sound (Oof) - Sound Effect (HD).mp3" id="19_fevyy"]
+[ext_resource type="AudioStream" uid="uid://dvn44yd7uuhm4" path="res://Assets/Audio/Sonic Ring Sound Effect.mp3" id="20_hibaj"]
+[ext_resource type="AudioStream" uid="uid://cbxsgpune3avr" path="res://Assets/Audio/Button Hovering.mp3" id="21_pdsj5"]
+[ext_resource type="AudioStream" uid="uid://d2f4gdqfylww2" path="res://Assets/Audio/Button Pressed.mp3" id="22_ee4r6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hptm8"]
 
@@ -233,31 +239,43 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="pauseButton" type="Button" parent="UI/gameplayUI"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+icon = ExtResource("13_gt3je")
+
 [node name="distanceTravelled" type="Label" parent="UI/gameplayUI"]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 10.0
+offset_top = 85.0
+offset_right = 148.0
+offset_bottom = 108.0
+text = "distance travelled"
 
 [node name="coinsCollected" type="Label" parent="UI/gameplayUI"]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 46.0
-offset_right = 41.0
-offset_bottom = 69.0
+offset_left = 11.0
+offset_top = 131.0
+offset_right = 125.0
+offset_bottom = 154.0
+text = "coins collected"
 
 [node name="currentHealth" type="Label" parent="UI/gameplayUI"]
 layout_mode = 0
-offset_left = 2.0
-offset_top = 92.0
-offset_right = 42.0
-offset_bottom = 115.0
+offset_left = 12.0
+offset_top = 177.0
+offset_right = 124.0
+offset_bottom = 200.0
+text = "current health"
 
 [node name="highestScore" type="Label" parent="UI/gameplayUI"]
 layout_mode = 0
-offset_left = 767.0
-offset_top = 14.0
-offset_right = 807.0
-offset_bottom = 37.0
+offset_left = 706.0
+offset_top = 17.0
+offset_right = 872.0
+offset_bottom = 40.0
+text = "highgest score"
 
 [node name="instructions" type="Label" parent="UI/gameplayUI"]
 layout_mode = 0
@@ -316,6 +334,51 @@ icon = ExtResource("14_wsu2k")
 layout_mode = 2
 icon = ExtResource("15_wsu2k")
 
+[node name="winMenu" type="CanvasLayer" parent="UI"]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="UI/winMenu"]
+offset_left = 1.0
+offset_right = 900.0
+offset_bottom = 850.0
+color = Color(1, 0.843137, 0, 0.376471)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/winMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.0
+offset_top = -63.5
+offset_right = 165.0
+offset_bottom = 63.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/winMenu/CenterContainer"]
+layout_mode = 2
+
+[node name="pauseLabel" type="Label" parent="UI/winMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("13_k12tt")
+theme_override_font_sizes/font_size = 40
+text = "ESCAPED SCHOOL!!
+YAY!!!"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/winMenu/CenterContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="menuButton" type="Button" parent="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("13_jkdf5")
+
+[node name="restartButton" type="Button" parent="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+icon = ExtResource("14_wsu2k")
+
 [node name="gameOver" type="CanvasLayer" parent="UI"]
 visible = false
 
@@ -367,17 +430,53 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_d1ilt")
 draw_pass_1 = SubResource("SphereMesh_6iyac")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioPlayers" type="Node" parent="."]
+
+[node name="bgMusic" type="AudioStreamPlayer" parent="AudioPlayers"]
 stream = ExtResource("17_h1bgf")
 autoplay = true
+
+[node name="damagedEffect" type="AudioStreamPlayer" parent="AudioPlayers"]
+stream = ExtResource("18_b3802")
+volume_db = 1.0
+
+[node name="deathEffect" type="AudioStreamPlayer" parent="AudioPlayers"]
+stream = ExtResource("19_fevyy")
+volume_db = 1.0
+
+[node name="coinEffect" type="AudioStreamPlayer" parent="AudioPlayers"]
+stream = ExtResource("20_hibaj")
+
+[node name="buttonHovering" type="AudioStreamPlayer" parent="AudioPlayers"]
+stream = ExtResource("21_pdsj5")
+
+[node name="buttonPressed" type="AudioStreamPlayer" parent="AudioPlayers"]
+stream = ExtResource("22_ee4r6")
 
 [connection signal="coin_collected" from="Player" to="." method="_on_player_coin_collected"]
 [connection signal="obstacle_collided" from="Player" to="." method="on_obstacle_collision"]
 [connection signal="pressed_left" from="Player" to="." method="_on_player_pressed_left"]
 [connection signal="pressed_right" from="Player" to="." method="_on_player_pressed_right"]
-[connection signal="timeout" from="Timers/Phase Timer" to="." method="_on_phase_timer_timeout"]
+[connection signal="timeout" from="Timers/Phase Timer" to="." method="increase_difficulty"]
+[connection signal="pressed" from="UI/gameplayUI/pauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="mouse_entered" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/menuButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/menuButton" to="." method="on_mouse_entered_and_exited"]
 [connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/menuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="mouse_entered" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/restartButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/restartButton" to="." method="on_mouse_entered_and_exited"]
 [connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/restartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="pressed" from="UI/pauseMenu/CenterContainer/VBoxContainer/HBoxContainer/playButton" to="." method="_on_play_button_pressed"]
+[connection signal="mouse_entered" from="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer/menuButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer/menuButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="pressed" from="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer/menuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="mouse_entered" from="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer/restartButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer/restartButton" to="." method="on_mouse_entered_and_exited"]
+[connection signal="pressed" from="UI/winMenu/CenterContainer/VBoxContainer/HBoxContainer/restartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="mouse_entered" from="UI/gameOver/CenterContainer/VBoxContainer/HBoxContainer/menuButton2" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="UI/gameOver/CenterContainer/VBoxContainer/HBoxContainer/menuButton2" to="." method="on_mouse_entered_and_exited"]
 [connection signal="pressed" from="UI/gameOver/CenterContainer/VBoxContainer/HBoxContainer/menuButton2" to="." method="_on_menu_button_pressed"]
+[connection signal="mouse_entered" from="UI/gameOver/CenterContainer/VBoxContainer/HBoxContainer/restartButton2" to="." method="on_mouse_entered_and_exited"]
+[connection signal="mouse_exited" from="UI/gameOver/CenterContainer/VBoxContainer/HBoxContainer/restartButton2" to="." method="on_mouse_entered_and_exited"]
 [connection signal="pressed" from="UI/gameOver/CenterContainer/VBoxContainer/HBoxContainer/restartButton2" to="." method="_on_restart_button_pressed"]

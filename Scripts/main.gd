@@ -24,7 +24,7 @@ var tiles = []  # contains z positions of all tiles
 
 # Run Leaderboard Stats
 var coins_collected = 0
-var distance_travelled = 0
+var distance_travelled = 0   # 10 000 should be hard limit
 
 # following distance variables
 var enemy_following_distance = 1.4  # the current distance of player from chaser - 1.4 (Close), 4 (Not Seen)
@@ -33,10 +33,10 @@ var finished_initial_transition = false  # initial up view condition
 
 # object instancing variables
 var last_player_pos = Vector3.ZERO
-var spawn_distance_condition = 5
-var spawn_distance = 30  # distance from the player the obstacles are spawned, 30 -> default
+var spawn_distance_condition = 10
+var spawn_distance = 100  # distance from the player the obstacles are spawned, 30 -> default
 var enviroments: Dictionary  # dictionary of enviroments
-var current_enviroment = 3  # 0 -> corridors, 1 -> both windows, 2 -> window & plain, 3-> window & classroom
+var current_enviroment = 0  # 0 -> corridors, 1 -> both windows, 2 -> window & plain, 3-> window & classroom
 
 # camera works
 var camera_x_position: float = 0.0  # current camera x position
@@ -44,20 +44,31 @@ var target_x_position: float = 0.0  # the intended and required x position of ca
 
 # misc
 var is_paused = false
-var time_elapsed = 0
+var time_elapsed = 0  # in seconds
+var game_length = 300  # in seconds
 
 # audio
 var music_volume = -80.0
 var target_music_volume = 0.0
 var pause_music = false
 
+# stop making distance
+var end_game = false
+
 
 func _ready() -> void:
+	# set phase timer length
+	$"Timers/Phase Timer".wait_time = game_length / 7
 	# assign enviroments
 	enviroments = {"corridor": [plain_wall_scene, plain_wall_scene],
 					"building": [window_wall_scene, window_wall_scene],
 					"window&plain": [plain_wall_scene, window_wall_scene],
-					"window&open": [null, window_wall_scene]}
+					"window&open": [null, window_wall_scene],
+					"5th": [plain_wall_scene, window_wall_scene],
+					"6th": [window_wall_scene, window_wall_scene],
+					"7th": [null, null],
+					"8th": [window_wall_scene, window_wall_scene],
+					"9th": [plain_wall_scene, plain_wall_scene]}
 
 	# load initial tiles
 	for i in range(len(tiles_to_load)):
@@ -82,8 +93,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# handle win condition
+	if Input.is_action_just_pressed("ui_accept") and coins_collected > 99:
+		$UI/winMenu.visible = true
+		is_paused = true
+	
 	# handle audio volume
-	$AudioStreamPlayer.volume_db = music_volume
+	$AudioPlayers/bgMusic.volume_db = music_volume
 	music_volume = lerp(music_volume, target_music_volume, 1*delta)
 	if pause_music:
 		target_music_volume = -80.0
@@ -91,10 +107,10 @@ func _process(delta: float) -> void:
 		target_music_volume = 0.0
 	
 	if target_music_volume < -50 and pause_music:
-		$AudioStreamPlayer.stream_paused = true
+		$AudioPlayers/bgMusic.stream_paused = true
 	else:
-		$AudioStreamPlayer.stream_paused = false
-
+		$AudioPlayers/bgMusic.stream_paused = false
+	
 	# handle camera positions
 	camera_x_position = lerp(camera_x_position, target_x_position, 5*delta)
 	$Camera3D.position.z = $Player.global_position.z - camera_displacement
@@ -115,20 +131,24 @@ func _process(delta: float) -> void:
 		$"Timers/Phase Timer".paused = false
 
 	# Handle player death by fall
-	if $Player.global_position.y < -10:
-		get_tree().reload_current_scene()
+	if $Player.global_position.y < -10 and is_paused == false:
+		$GPUParticles3D.global_position = $Player.global_position
+		$GPUParticles3D.emitting = true
+		
+		$UI/gameOver.visible = !$UI/gameOver.visible
+		is_paused = true
 	
-	# Handle Temporary Phase Changes
-	var inputs = ["pressed_1", "pressed_2", "pressed_3", "pressed_4",
-				"pressed_5"]
-	for i in range(len(inputs)):
-		if Input.is_action_just_pressed(inputs[i]):
-			Global.current_phase = i + 1
-			get_tree().reload_current_scene()
+	## Handle Temporary Phase Changes
+	#var inputs = ["pressed_1", "pressed_2", "pressed_3", "pressed_4",
+				#"pressed_5"]
+	#for i in range(len(inputs)):
+		#if Input.is_action_just_pressed(inputs[i]):
+			#Global.current_phase = i + 1
+			#get_tree().reload_current_scene()
 	
 	# handle spawning
 	var current_pos = $Player.global_position
-	if abs(current_pos.z - last_player_pos.z) > spawn_distance_condition:
+	if abs(current_pos.z - last_player_pos.z) > spawn_distance_condition and not end_game:
 		instance_entities()
 		last_player_pos = current_pos
 	
@@ -155,9 +175,9 @@ func _process(delta: float) -> void:
 	$UI/gameplayUI/currentHealth.text = "Health: " + str($Player.health)
 	
 	delete_old_obstacles()
-	check_loaded_terrains()
+	if not end_game:
+		check_loaded_terrains()
 	update_enemy_following_distance(delta)
-
 
 func update_enemy_following_distance(delta):
 	"""
@@ -173,8 +193,7 @@ func update_enemy_following_distance(delta):
 
 func check_loaded_terrains():
 	"""
-	This function generates the terrain depending on the distance relative to the player
-	This also deletes previous terrain in order to save memory
+	This function generates the terrain depending on the distance relative is also deletes previous terrain in order to save memory
 	"""
 	var player_pos = get_node("Player").global_position
 	var load_distance = 100
@@ -182,6 +201,9 @@ func check_loaded_terrains():
 	# max and min z.position values of the tiles on hand
 	var max_num = tiles.max()
 	var min_num = tiles.min()
+	# check if I should stop
+	if max_num > 10000:
+		end_game = true
 	# generate tiles
 	if player_pos.z > max_num - load_distance:
 		for i in range(len(tiles_to_load)):
@@ -292,9 +314,14 @@ func increase_difficulty():
 	"""
 	# increasing by 50%
 	#$Player.speed += 10  # defaults to 4
-	# 42 max speed for avg. ppl
-	# 7 phases
-	$Player.target_speed += 11.0
+	# 29 max speed for avg. ppl
+	# 4 phases
+	
+	print(Global.current_phase)
+	print(time_elapsed)
+	current_enviroment += 1
+	Global.current_phase += 1
+	$Player.target_speed += 20.0   # default 5
 
 
 func on_obstacle_collision() -> void:
@@ -303,9 +330,11 @@ func on_obstacle_collision() -> void:
 	"""
 	$Player.health -= 1
 	if $Player.health > 0:  # runs if user has more health
+		$AudioPlayers/damagedEffect.play()
 		target_following_distance = 1.4
 		$AnimationPlayer.play("move_camera_high", -1, 5)
 	else:  # runs if user is finished or game over
+		$AudioPlayers/deathEffect.play()
 		# update highest score
 		if distance_travelled > Global.highest_score:
 			Global.highest_score = distance_travelled
@@ -321,6 +350,7 @@ func _on_player_coin_collected() -> void:
 	connceted to the player's collider
 	"""
 	coins_collected += 1
+	$AudioPlayers/coinEffect.play()
 
 
 func instance_enemy(cur_enemy):
@@ -358,7 +388,7 @@ func instance_entities():
 	This function instaces entities into the scene
 	"""
 	var rng = RandomNumberGenerator.new()
-	
+
 	# create chances for every instances
 	var coin_chances = rng.randi_range(1, 3)
 	var dragon_ball_chances = rng.randi_range(1, 20)
@@ -386,28 +416,15 @@ func instance_entities():
 		local_entities.append(new_coin)
 
 	if dragon_ball_chances == 1 and len(local_entities) < max_row_capacity:
-			var new_dragon_ball = dragon_ball_scene.instantiate()
-			$Collectibles.add_child(new_dragon_ball)
-			local_entities.append(new_dragon_ball)
+		var new_dragon_ball = dragon_ball_scene.instantiate()
+		$Collectibles.add_child(new_dragon_ball)
+		local_entities.append(new_dragon_ball)
 
 	# Set lanes to each available lane
 	var available_lanes = tiles_to_load.duplicate(true)
 	available_lanes.shuffle()
 	for i in range(len(local_entities)):
 		local_entities[i].global_position = Vector3(available_lanes[i], standard_height_position, $Player.global_position.z + spawn_distance)
-
-
-func _on_phase_timer_timeout() -> void:
-	increase_difficulty()
-
-
-func _on_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/mainMenu.tscn")
-
-
-func _on_restart_button_pressed() -> void:
-	Global.current_phase = 0
-	get_tree().reload_current_scene()
 
 
 func _on_player_pressed_left(new_position: float) -> void:
@@ -418,7 +435,31 @@ func _on_player_pressed_right(new_position: float) -> void:
 	target_x_position = new_position
 
 
-func _on_button_pressed() -> void:
+# BUTTON ACTIONS
+func _on_play_button_pressed() -> void:
+	$AudioPlayers/buttonPressed.play()
 	$UI/gameplayUI.visible = true
 	$UI/pauseMenu.visible = false
 	is_paused = false
+
+
+func _on_pause_button_pressed() -> void:
+	$AudioPlayers/buttonPressed.play()
+	$UI/gameplayUI.visible = false
+	$UI/pauseMenu.visible = true
+	is_paused = true
+	
+
+func _on_restart_button_pressed() -> void:
+	$AudioPlayers/buttonPressed.play()
+	Global.current_phase = 0
+	get_tree().reload_current_scene()
+
+
+func _on_menu_button_pressed() -> void:
+	$AudioPlayers/buttonPressed.play()
+	get_tree().change_scene_to_file("res://Scenes/mainMenu.tscn")
+
+
+func on_mouse_entered_and_exited() -> void:
+	$AudioPlayers/buttonHovering.play()
